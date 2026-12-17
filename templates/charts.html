@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Climate Charts — CLIMATO.AI{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <div class="glass-card p-4 mb-4">
+        <div class="row align-items-center g-3">
+            <div class="col-lg-7">
+                <h3 class="text-white fw-bold mb-1"><i class="bi bi-graph-up text-info me-2"></i>Historical Rainfall &amp; Monthly Weather Charts</h3>
+                <p class="text-secondary small mb-0">{{ chart_subtitle }}</p>
+            </div>
+            <div class="col-lg-5">
+                <form method="GET" action="{{ url_for('charts_page') }}" class="d-flex gap-2">
+                    <select name="subdivision" class="form-select">
+                        {% for sub in subdivisions %}
+                        <option value="{{ sub }}" {% if sub == selected_sub %}selected{% endif %}>{{ sub }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-climato text-nowrap">Update Charts</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="glass-card p-4 h-100">
+                <h5 class="text-white fw-bold mb-3">Historical Annual &amp; Monsoon Rainfall Trends ({{ selected_sub }})</h5>
+                <canvas id="annualTrendChart" height="190"></canvas>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="glass-card p-4 h-100">
+                <h5 class="text-white fw-bold mb-3">Monthly Mean Rainfall Profile (Jan – Dec)</h5>
+                <canvas id="monthlyProfileChart" height="190"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+const chartData = {{ chart_data_json|safe }};
+
+new Chart(document.getElementById('annualTrendChart'), {
+    type: 'line',
+    data: {
+        labels: chartData.years,
+        datasets: [
+            {
+                label: 'Annual Rainfall (mm)',
+                data: chartData.annual_mm,
+                borderColor: '#22d3ee',
+                backgroundColor: 'rgba(34,211,238,0.15)',
+                fill: true,
+                tension: 0.25
+            },
+            {
+                label: 'SW Monsoon JJAS (mm)',
+                data: chartData.jjas_mm,
+                borderColor: '#3b82f6',
+                tension: 0.25
+            }
+        ]
+    },
+    options: {
+        scales: {
+            y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.12)' } },
+            x: { ticks: { color: '#cbd5e1', maxTicksLimit: 12 }, grid: { display: false } }
+        },
+        plugins: { legend: { labels: { color: '#e2e8f0' } } }
+    }
+});
+
+new Chart(document.getElementById('monthlyProfileChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+        datasets: [{
+            label: 'Climatology Mean (mm)',
+            data: chartData.monthly_means,
+            backgroundColor: '#0ea5e9',
+            borderRadius: 6
+        }]
+    },
+    options: {
+        scales: {
+            y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.12)' } },
+            x: { ticks: { color: '#cbd5e1' }, grid: { display: false } }
+        },
+        plugins: { legend: { labels: { color: '#e2e8f0' } } }
+    }
+});
+</script>
+{% endblock %}

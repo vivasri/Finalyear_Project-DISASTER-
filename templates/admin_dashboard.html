@@ -1,0 +1,334 @@
+{% extends "base.html" %}
+{% block title %}Admin ML Studio — CLIMATO.AI{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <!-- Header -->
+    <div class="glass-card p-4 mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 px-3 py-1 mb-2">
+                    <i class="bi bi-shield-check me-1"></i>ADMIN PORTAL • ML STUDIO
+                </span>
+                <h2 class="text-white fw-bold mb-1">Dataset Management &amp; Model Training Center</h2>
+                <p class="text-secondary small mb-0">Upload Flood or Landslide datasets (CSV / Excel), inspect schema &amp; missing values, train Random Forest classifiers, and persist models.</p>
+            </div>
+            <div class="text-end">
+                <div class="small text-secondary">Logged in as</div>
+                <div class="fw-bold text-info"><i class="bi bi-person-badge me-1"></i>{{ session['user']['username'] }} (ADMIN)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Option 1 & Option 2 Domain Selector -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="glass-card p-4 h-100 {% if selected_domain == 'flood' %}border-info{% endif %}">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge bg-info bg-opacity-25 text-info p-2 rounded-3"><i class="bi bi-water fs-4"></i></span>
+                        <div>
+                            <h5 class="text-white fw-bold mb-0">Option 1: Flood Dataset</h5>
+                            <small class="text-secondary">Rainfall, temperature, humidity, water level &amp; soil moisture</small>
+                        </div>
+                    </div>
+                    {% if selected_domain == 'flood' %}<span class="badge bg-info text-dark">ACTIVE</span>{% endif %}
+                </div>
+                <p class="text-secondary small mt-2 mb-3">
+                    Supports custom flood CSVs as well as IMD historical subdivision rainfall Excel tables.
+                </p>
+                <a href="{{ url_for('admin_dashboard', domain='flood') }}" class="btn btn-climato w-100">
+                    <i class="bi bi-check2-circle me-1"></i>Select Flood Dataset
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="glass-card p-4 h-100 {% if selected_domain == 'landslide' %}border-warning{% endif %}">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge bg-warning bg-opacity-25 text-warning p-2 rounded-3"><i class="bi bi-triangle-half fs-4"></i></span>
+                        <div>
+                            <h5 class="text-white fw-bold mb-0">Option 2: Landslide Dataset</h5>
+                            <small class="text-secondary">Rainfall intensity, soil moisture, slope angle, elevation &amp; soil type</small>
+                        </div>
+                    </div>
+                    {% if selected_domain == 'landslide' %}<span class="badge bg-warning text-dark">ACTIVE</span>{% endif %}
+                </div>
+                <p class="text-secondary small mt-2 mb-3">
+                    Evaluates topographic slope geometry, saturation stress, and geotechnical soil conditions.
+                </p>
+                <a href="{{ url_for('admin_dashboard', domain='landslide') }}" class="btn btn-warning fw-semibold w-100 text-dark">
+                    <i class="bi bi-check2-circle me-1"></i>Select Landslide Dataset
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Dataset Section -->
+    <div class="glass-card p-4 mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h5 class="text-white fw-bold mb-0">
+                <i class="bi bi-cloud-upload text-info me-2"></i>Upload {{ selected_domain|title }} Dataset
+            </h5>
+            <span class="badge {% if selected_domain == 'flood' %}bg-info text-dark{% else %}bg-warning text-dark{% endif %}">
+                Domain: {{ selected_domain|upper }}
+            </span>
+        </div>
+
+        <div class="row g-3 align-items-end">
+            <div class="col-lg-8">
+                <form method="POST" action="{{ url_for('admin_upload_dataset') }}" enctype="multipart/form-data">
+                    <input type="hidden" name="domain" value="{{ selected_domain }}">
+                    <label for="datasetFile" class="form-label text-light small fw-semibold">Choose Dataset File (.csv, .xlsx, .xls)</label>
+                    <div class="input-group">
+                        <input type="file" class="form-control" id="datasetFile" name="dataset_file" accept=".csv,.xlsx,.xls" required>
+                        <button type="submit" class="btn btn-climato">
+                            <i class="bi bi-upload me-1"></i>Upload &amp; Inspect Dataset
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="col-lg-4">
+                <form method="POST" action="{{ url_for('admin_load_demo_dataset') }}">
+                    <input type="hidden" name="domain" value="{{ selected_domain }}">
+                    <button type="submit" class="btn btn-climato-outline w-100">
+                        <i class="bi bi-database-add me-1"></i>Load Sample {{ selected_domain|title }} Demo CSV
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dataset Preview & Schema Inspection -->
+    {% if active_dataset and preview_info %}
+    <div class="glass-card p-4 mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+                <h5 class="text-white fw-bold mb-1">
+                    <i class="bi bi-table text-info me-2"></i>Dataset Preview: <span class="text-info">{{ active_dataset.filename }}</span>
+                </h5>
+                <small class="text-secondary">Uploaded at {{ active_dataset.uploaded_at }} by {{ active_dataset.uploaded_by }}</small>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-info bg-opacity-25 text-info border border-info border-opacity-25 px-3 py-2">{{ preview_info.row_count }} Rows</span>
+                <span class="badge bg-primary bg-opacity-25 text-primary border border-primary border-opacity-25 px-3 py-2">{{ preview_info.col_count }} Columns</span>
+                <span class="badge {% if preview_info.missing_count > 0 %}bg-warning text-dark{% else %}bg-success{% endif %} px-3 py-2">
+                    {{ preview_info.missing_count }} Missing Values
+                </span>
+            </div>
+        </div>
+
+        <!-- Column Badges & Missing Validation -->
+        <div class="mb-3">
+            <div class="small text-secondary fw-semibold mb-2">Detected Columns &amp; Missing Values Check:</div>
+            <div class="d-flex flex-wrap gap-2">
+                {% for col in preview_info.columns %}
+                <span class="badge bg-dark border border-secondary border-opacity-50 text-light py-1 px-2">
+                    {{ col }}
+                    <span class="text-info ms-1">({{ preview_info.missing_by_col.get(col, 0) }} null)</span>
+                </span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Numeric Statistics Summary -->
+        {% if preview_info.numeric_stats %}
+        <div class="mb-3">
+            <div class="small text-secondary fw-semibold mb-2">Dataset Summary Statistics (Numeric Columns):</div>
+            <div class="table-responsive">
+                <table class="table table-sm table-climato mb-0">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Mean</th>
+                            <th>Min</th>
+                            <th>Max</th>
+                            <th>Std Dev</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for feat, st in preview_info.numeric_stats.items() %}
+                        <tr>
+                            <td class="fw-semibold text-info">{{ feat }}</td>
+                            <td>{{ st.mean }}</td>
+                            <td>{{ st.min }}</td>
+                            <td>{{ st.max }}</td>
+                            <td>{{ st.std }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- First 10 Rows Preview -->
+        <div class="small text-secondary fw-semibold mb-2">First 10 Records Preview:</div>
+        <div class="table-responsive mb-4">
+            <table class="table table-sm table-hover table-climato">
+                <thead>
+                    <tr>
+                        {% for col in preview_info.columns %}
+                        <th>{{ col }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in preview_info.preview_rows %}
+                    <tr>
+                        {% for col in preview_info.columns %}
+                        <td>{{ row.get(col, '') }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Train Button -->
+        <div class="p-3 rounded-3 border border-info border-opacity-25 bg-black bg-opacity-25 d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <h6 class="text-white fw-bold mb-1">Ready to Train Random Forest Classifier</h6>
+                <small class="text-secondary">Leak-free 80/20 train-test split, median/mode imputation, and joblib artifact persistence.</small>
+            </div>
+            <form method="POST" action="{{ url_for('admin_train_model') }}">
+                <input type="hidden" name="dataset_id" value="{{ active_dataset.id }}">
+                <input type="hidden" name="domain" value="{{ selected_domain }}">
+                <button type="submit" class="btn btn-climato btn-lg">
+                    <i class="bi bi-cpu me-2"></i>Train {{ selected_domain|title }} ML Model
+                </button>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Latest Model Performance & Confusion Matrix -->
+    {% if latest_model %}
+    <div class="glass-card p-4 mb-4 border-success border-opacity-50">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+                <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 px-2 py-1 mb-1">
+                    <i class="bi bi-check-circle me-1"></i>STATUS: {{ latest_model.status|upper }}
+                </span>
+                <h5 class="text-white fw-bold mb-0">{{ latest_model.model_name }}</h5>
+                <small class="text-secondary">Saved Artifact: <code>{{ latest_model.model_path }}</code> • Trained at {{ latest_model.trained_at }}</small>
+            </div>
+            <span class="badge bg-info bg-opacity-25 text-info px-3 py-2">Records Evaluated: {{ latest_model.records_used }}</span>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+                <div class="kpi-card">
+                    <div class="kpi-label">Accuracy</div>
+                    <div class="kpi-value text-success">{{ "%.2f"|format(latest_model.accuracy * 100) }}%</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="kpi-card">
+                    <div class="kpi-label">Precision</div>
+                    <div class="kpi-value text-info">{{ "%.2f"|format(latest_model.precision_score * 100) }}%</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="kpi-card">
+                    <div class="kpi-label">Recall</div>
+                    <div class="kpi-value text-primary">{{ "%.2f"|format(latest_model.recall_score * 100) }}%</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="kpi-card">
+                    <div class="kpi-label">F1 Score</div>
+                    <div class="kpi-value text-warning">{{ "%.2f"|format(latest_model.f1_score * 100) }}%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 align-items-center">
+            <div class="col-md-6">
+                <h6 class="text-white fw-bold mb-2">Confusion Matrix (Test Split)</h6>
+                <table class="table table-bordered table-climato text-center mb-0">
+                    <thead>
+                        <tr>
+                            <th>Actual \ Predicted</th>
+                            <th>Safe / Negative (0)</th>
+                            <th>Hazard / Positive (1)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th class="text-start">Actual Safe (0)</th>
+                            <td class="text-success fw-bold fs-5">{{ latest_model.confusion_matrix[0][0] }} (TN)</td>
+                            <td class="text-warning fw-bold fs-5">{{ latest_model.confusion_matrix[0][1] }} (FP)</td>
+                        </tr>
+                        <tr>
+                            <th class="text-start">Actual Hazard (1)</th>
+                            <td class="text-danger fw-bold fs-5">{{ latest_model.confusion_matrix[1][0] }} (FN)</td>
+                            <td class="text-info fw-bold fs-5">{{ latest_model.confusion_matrix[1][1] }} (TP)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-md-6">
+                <h6 class="text-white fw-bold mb-2">Features Learned by Pipeline</h6>
+                <div class="d-flex flex-wrap gap-2">
+                    {% for f in latest_model.feature_columns %}
+                    <span class="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25">{{ f }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Historical Datasets & Models Registry -->
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="glass-card p-4 h-100">
+                <h6 class="text-white fw-bold mb-3"><i class="bi bi-folder2-open text-info me-2"></i>Uploaded Datasets History</h6>
+                <div class="table-responsive">
+                    <table class="table table-sm table-climato">
+                        <thead><tr><th>ID</th><th>Domain</th><th>File</th><th>Rows</th><th>Nulls</th></tr></thead>
+                        <tbody>
+                        {% for ds in all_datasets %}
+                            <tr>
+                                <td>#{{ ds.id }}</td>
+                                <td><span class="badge {% if ds.domain=='flood' %}bg-info text-dark{% else %}bg-warning text-dark{% endif %}">{{ ds.domain }}</span></td>
+                                <td>{{ ds.filename }}</td>
+                                <td>{{ ds.row_count }}</td>
+                                <td>{{ ds.missing_count }}</td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="5" class="text-secondary">No datasets uploaded yet.</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="glass-card p-4 h-100">
+                <h6 class="text-white fw-bold mb-3"><i class="bi bi-layers text-info me-2"></i>Trained Models Registry</h6>
+                <div class="table-responsive">
+                    <table class="table table-sm table-climato">
+                        <thead><tr><th>Model</th><th>Domain</th><th>Records</th><th>Accuracy</th><th>F1</th></tr></thead>
+                        <tbody>
+                        {% for m in all_models %}
+                            <tr>
+                                <td>{{ m.model_name }}</td>
+                                <td>{{ m.domain|title }}</td>
+                                <td>{{ m.records_used }}</td>
+                                <td class="text-success fw-semibold">{{ "%.1f"|format(m.accuracy * 100) }}%</td>
+                                <td>{{ "%.1f"|format(m.f1_score * 100) }}%</td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="5" class="text-secondary">No models trained yet. Upload a dataset above and click Train.</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

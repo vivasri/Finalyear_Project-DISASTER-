@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}Landslide Prediction — CLIMATO.AI{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <div class="row g-4">
+        <!-- Input Panel -->
+        <div class="col-lg-5">
+            <div class="glass-card p-4 h-100">
+                <span class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25 px-2 py-1 mb-2">
+                    <i class="bi bi-triangle-half me-1"></i>GEOTECHNICAL SIMULATOR
+                </span>
+                <h3 class="text-white fw-bold mb-1">Landslide Risk Prediction</h3>
+                <p class="text-secondary small mb-4">Assess slope instability using rainfall intensity, soil moisture saturation, slope angle, elevation, and soil classification.</p>
+
+                <form method="POST" action="{{ url_for('landslide_prediction_page') }}">
+                    <div class="mb-3">
+                        <label for="location" class="form-label text-light small fw-semibold">Monitoring Location</label>
+                        <select class="form-select" id="location" name="location" required>
+                            {% for loc in locations %}
+                                <option value="{{ loc.name }}" {% if loc.name == form_vals.location %}selected{% endif %}>{{ loc.name }} ({{ loc.slope_deg }}° slope)</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label for="rainfall_mm" class="form-label text-light small fw-semibold">Rainfall Intensity (mm)</label>
+                            <input type="number" step="0.1" min="0" max="1000" class="form-control" id="rainfall_mm" name="rainfall_mm" value="{{ form_vals.rainfall_mm }}" required>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="soil_moisture" class="form-label text-light small fw-semibold">Soil Moisture (0.0 – 1.0)</label>
+                            <input type="number" step="0.01" min="0" max="1" class="form-control" id="soil_moisture" name="soil_moisture" value="{{ form_vals.soil_moisture }}" required>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="slope_angle" class="form-label text-light small fw-semibold">Slope Angle (Degrees)</label>
+                            <input type="number" step="0.1" min="0" max="85" class="form-control" id="slope_angle" name="slope_angle" value="{{ form_vals.slope_angle }}" required>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="elevation_m" class="form-label text-light small fw-semibold">Elevation (Meters)</label>
+                            <input type="number" step="1" min="0" max="6000" class="form-control" id="elevation_m" name="elevation_m" value="{{ form_vals.elevation_m }}" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="soil_type" class="form-label text-light small fw-semibold">Soil Type</label>
+                            <select class="form-select" id="soil_type" name="soil_type">
+                                {% for stype in ['Lateritic Clay', 'Glacial Moraine', 'Hill Forest Loam', 'Sandy Micaceous Loam', 'Red Loam', 'Alluvial Silt'] %}
+                                <option value="{{ stype }}" {% if stype == form_vals.soil_type %}selected{% endif %}>{{ stype }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning text-dark fw-bold w-100 py-2 mt-4">
+                        <i class="bi bi-cpu me-2"></i>Predict Landslide Risk
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Output & Gauge Panel -->
+        <div class="col-lg-7">
+            <div class="glass-card p-4 h-100">
+                {% if result %}
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <h4 class="text-white fw-bold mb-0">{{ result.location_name }} — Landslide Assessment</h4>
+                            <small class="text-secondary">{{ result.model_source }}</small>
+                        </div>
+                        <span class="badge badge-risk-{{ result.risk_category|lower }} fs-6 px-3 py-2">
+                            {{ result.risk_category|upper }} RISK ({{ result.probability }}%)
+                        </span>
+                    </div>
+
+                    {% if result.is_demo %}
+                    <div class="alert alert-warning bg-warning bg-opacity-10 border-warning border-opacity-50 text-warning small py-2 mb-3">
+                        <i class="bi bi-exclamation-triangle me-1"></i>
+                        <strong>Demo Model Notice:</strong> Prediction generated by the fallback demo geotechnical estimator because no custom Landslide Random Forest model has been trained yet in Admin Studio.
+                    </div>
+                    {% endif %}
+
+                    <div class="row g-4 align-items-center mb-4">
+                        <div class="col-md-5 text-center">
+                            <canvas id="landslideGaugeChart" height="190"></canvas>
+                            <div class="fw-bold text-warning mt-1 fs-4">{{ result.probability }}%</div>
+                            <small class="text-secondary">Landslide Probability</small>
+                        </div>
+                        <div class="col-md-7">
+                            <canvas id="landslideFeaturesChart" height="190"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded-3 bg-black bg-opacity-25 border border-secondary border-opacity-25 mb-3">
+                        <h6 class="text-warning fw-bold mb-1"><i class="bi bi-journal-text me-1"></i>Geotechnical Risk Explanation</h6>
+                        <p class="text-light small mb-0">{{ result.explanation }}</p>
+                    </div>
+
+                    <h6 class="text-white fw-bold mb-2"><i class="bi bi-shield-check text-success me-1"></i>Recommended Safety Actions</h6>
+                    <ul class="list-group list-group-flush">
+                        {% for rec in result.recommendations %}
+                        <li class="list-group-item bg-transparent text-secondary border-secondary border-opacity-25 small px-0">
+                            <i class="bi bi-check2-circle text-warning me-2"></i>{{ rec }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <div class="text-center py-5 my-5">
+                        <i class="bi bi-triangle-half text-warning display-3 mb-3 d-block"></i>
+                        <h4 class="text-white fw-bold">Ready for Slope Assessment</h4>
+                        <p class="text-secondary small">Enter slope angle, elevation, soil saturation, and rainfall intensity on the left, then click <strong>Predict Landslide Risk</strong>.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if result %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+const lprob = {{ result.probability }};
+const lcolor = lprob >= 82 ? '#ef4444' : lprob >= 60 ? '#f97316' : lprob >= 35 ? '#eab308' : '#10b981';
+
+new Chart(document.getElementById('landslideGaugeChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Landslide Risk', 'Slope Stability Margin'],
+        datasets: [{
+            data: [lprob, Math.max(0, 100 - lprob)],
+            backgroundColor: [lcolor, 'rgba(148, 163, 184, 0.15)'],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        rotation: -90,
+        circumference: 180,
+        cutout: '72%',
+        plugins: { legend: { display: false } }
+    }
+});
+
+new Chart(document.getElementById('landslideFeaturesChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Rainfall (mm)', 'Soil Moist (%)', 'Slope (°)', 'Elev (m / 25)'],
+        datasets: [{
+            label: 'Geotechnical Drivers',
+            data: [
+                {{ result.inputs.rainfall_mm }},
+                {{ result.inputs.soil_moisture * 100 }},
+                {{ result.inputs.slope_angle }},
+                {{ (result.inputs.elevation_m / 25)|round(1) }}
+            ],
+            backgroundColor: ['#38bdf8', '#10b981', '#f97316', '#eab308'],
+            borderRadius: 6
+        }]
+    },
+    options: {
+        plugins: { legend: { display: false } },
+        scales: {
+            y: { grid: { color: 'rgba(148,163,184,0.12)' }, ticks: { color: '#94a3b8' } },
+            x: { grid: { display: false }, ticks: { color: '#cbd5e1', font: { size: 11 } } }
+        }
+    }
+});
+</script>
+{% endif %}
+{% endblock %}

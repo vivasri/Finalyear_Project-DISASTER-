@@ -1,0 +1,601 @@
+region,rainfall_intensity_mm,soil_moisture,slope_angle_deg,elevation_m,soil_type,geological_condition,landslide_occurred
+"Chennai, Tamil Nadu",380.0,0.96,16.67,654.7,Lateritic Clay,Fractured Schist,1
+"Coimbatore, Tamil Nadu",182.54,0.606,20.21,1622.7,Glacial Moraine,Weathered Basalt,1
+"Ooty (Nilgiris), Tamil Nadu",65.57,0.319,7.77,2597.6,Hill Forest Loam,Sedimentary Shale,0
+"Cuddalore, Tamil Nadu",40.18,0.186,30.62,2215.1,Sandy Micaceous Loam,Granitic Gneiss,0
+"Thanjavur, Tamil Nadu",58.8,0.525,38.2,987.0,Alluvial Silt,Fractured Schist,0
+"Madurai, Tamil Nadu",92.52,0.422,23.73,798.8,Lateritic Clay,Weathered Basalt,0
+"Tiruchirappalli, Tamil Nadu",121.44,0.403,8.72,625.4,Glacial Moraine,Sedimentary Shale,0
+"Kodaikanal, Tamil Nadu",143.83,0.63,16.99,326.6,Hill Forest Loam,Granitic Gneiss,0
+"Vellore, Tamil Nadu",92.71,0.536,24.09,1178.7,Sandy Micaceous Loam,Fractured Schist,0
+"Tirunelveli, Tamil Nadu",57.42,0.312,38.83,348.6,Alluvial Silt,Weathered Basalt,0
+"Wayanad, Kerala",61.89,0.199,35.16,1756.1,Lateritic Clay,Sedimentary Shale,0
+"Idukki, Kerala",146.01,0.673,7.62,1798.6,Glacial Moraine,Granitic Gneiss,0
+"Kochi, Kerala",82.98,0.443,15.0,925.3,Hill Forest Loam,Fractured Schist,0
+"Mumbai, Maharashtra",116.11,0.554,4.23,1252.5,Sandy Micaceous Loam,Weathered Basalt,0
+"Pune, Maharashtra",80.31,0.335,28.39,1376.1,Alluvial Silt,Sedimentary Shale,0
+"Bengaluru, Karnataka",166.34,0.49,7.33,1597.0,Lateritic Clay,Granitic Gneiss,0
+"Kodagu (Coorg), Karnataka",112.09,0.361,25.33,1763.6,Glacial Moraine,Fractured Schist,0
+"Joshimath, Uttarakhand",5.9,0.274,27.72,1454.2,Hill Forest Loam,Weathered Basalt,0
+"Dehradun, Uttarakhand",105.84,0.34,18.86,1415.7,Sandy Micaceous Loam,Sedimentary Shale,0
+"Shimla, Himachal Pradesh",33.46,0.449,13.05,1399.7,Alluvial Silt,Granitic Gneiss,0
+"Srinagar, Jammu & Kashmir",73.11,0.28,10.31,1323.3,Lateritic Clay,Fractured Schist,0
+"Guwahati, Assam",115.21,0.38,9.48,1459.9,Glacial Moraine,Weathered Basalt,0
+"Darjeeling, West Bengal",42.67,0.304,13.79,1520.1,Hill Forest Loam,Sedimentary Shale,0
+"Kolkata, West Bengal",44.72,0.354,10.52,1592.2,Sandy Micaceous Loam,Granitic Gneiss,0
+"Bhubaneswar, Odisha",82.92,0.428,35.22,2390.6,Alluvial Silt,Fractured Schist,0
+"Patna, Bihar",5.0,0.247,13.61,804.2,Lateritic Clay,Weathered Basalt,0
+"New Delhi, Delhi",14.23,0.222,41.81,525.5,Glacial Moraine,Sedimentary Shale,0
+"Hyderabad, Telangana",129.02,0.594,13.41,1419.9,Hill Forest Loam,Granitic Gneiss,0
+"Ahmedabad, Gujarat",235.98,0.76,40.48,2428.5,Sandy Micaceous Loam,Fractured Schist,1
+"Gangtok, Sikkim",149.48,0.545,40.6,1164.4,Alluvial Silt,Weathered Basalt,1
+"Chennai, Tamil Nadu",140.48,0.525,38.67,424.2,Lateritic Clay,Sedimentary Shale,1
+"Coimbatore, Tamil Nadu",165.41,0.618,4.47,1461.3,Glacial Moraine,Granitic Gneiss,0
+"Ooty (Nilgiris), Tamil Nadu",115.55,0.465,32.79,1608.6,Hill Forest Loam,Fractured Schist,0
+"Cuddalore, Tamil Nadu",291.85,0.835,19.6,1868.6,Sandy Micaceous Loam,Weathered Basalt,1
+"Thanjavur, Tamil Nadu",293.51,0.789,40.14,2233.7,Alluvial Silt,Sedimentary Shale,1
+"Madurai, Tamil Nadu",67.05,0.343,28.59,2326.2,Lateritic Clay,Granitic Gneiss,0
+"Tiruchirappalli, Tamil Nadu",153.0,0.518,22.96,956.4,Glacial Moraine,Fractured Schist,0
+"Kodaikanal, Tamil Nadu",68.97,0.485,14.47,2594.9,Hill Forest Loam,Weathered Basalt,0
+"Vellore, Tamil Nadu",92.37,0.436,27.73,293.6,Sandy Micaceous Loam,Sedimentary Shale,0
+"Tirunelveli, Tamil Nadu",284.9,0.96,5.61,2575.2,Alluvial Silt,Granitic Gneiss,1
+"Wayanad, Kerala",93.52,0.31,6.3,1002.7,Lateritic Clay,Fractured Schist,0
+"Idukki, Kerala",139.76,0.418,8.78,2450.9,Glacial Moraine,Weathered Basalt,0
+"Kochi, Kerala",80.47,0.372,6.24,1009.5,Hill Forest Loam,Sedimentary Shale,0
+"Mumbai, Maharashtra",97.95,0.322,27.43,2232.9,Sandy Micaceous Loam,Granitic Gneiss,0
+"Pune, Maharashtra",186.2,0.756,29.42,77.8,Alluvial Silt,Fractured Schist,1
+"Bengaluru, Karnataka",24.15,0.335,26.66,2563.8,Lateritic Clay,Weathered Basalt,0
+"Kodagu (Coorg), Karnataka",62.92,0.454,35.5,579.7,Glacial Moraine,Sedimentary Shale,0
+"Joshimath, Uttarakhand",77.49,0.508,40.96,1164.8,Hill Forest Loam,Granitic Gneiss,0
+"Dehradun, Uttarakhand",44.12,0.218,23.91,1005.1,Sandy Micaceous Loam,Fractured Schist,0
+"Shimla, Himachal Pradesh",187.09,0.647,11.21,1489.3,Alluvial Silt,Weathered Basalt,0
+"Srinagar, Jammu & Kashmir",13.26,0.261,38.7,333.0,Lateritic Clay,Sedimentary Shale,0
+"Guwahati, Assam",85.13,0.43,15.14,2094.1,Glacial Moraine,Granitic Gneiss,0
+"Darjeeling, West Bengal",110.96,0.299,16.87,311.4,Hill Forest Loam,Fractured Schist,0
+"Kolkata, West Bengal",81.01,0.494,10.19,2412.9,Sandy Micaceous Loam,Weathered Basalt,0
+"Bhubaneswar, Odisha",61.35,0.322,34.0,476.7,Alluvial Silt,Sedimentary Shale,0
+"Patna, Bihar",193.51,0.544,15.26,2100.1,Lateritic Clay,Granitic Gneiss,1
+"New Delhi, Delhi",22.96,0.222,17.6,2206.9,Glacial Moraine,Fractured Schist,0
+"Hyderabad, Telangana",36.19,0.424,10.32,2495.8,Hill Forest Loam,Weathered Basalt,0
+"Ahmedabad, Gujarat",144.87,0.669,18.53,928.9,Sandy Micaceous Loam,Sedimentary Shale,0
+"Gangtok, Sikkim",27.21,0.251,7.19,476.3,Alluvial Silt,Granitic Gneiss,0
+"Chennai, Tamil Nadu",140.47,0.556,16.92,2054.2,Lateritic Clay,Fractured Schist,0
+"Coimbatore, Tamil Nadu",92.23,0.315,22.78,1860.2,Glacial Moraine,Weathered Basalt,0
+"Ooty (Nilgiris), Tamil Nadu",222.61,0.737,6.37,917.6,Hill Forest Loam,Sedimentary Shale,0
+"Cuddalore, Tamil Nadu",114.79,0.45,33.65,1977.1,Sandy Micaceous Loam,Granitic Gneiss,0
+"Thanjavur, Tamil Nadu",96.86,0.398,17.59,527.6,Alluvial Silt,Fractured Schist,0
+"Madurai, Tamil Nadu",157.38,0.474,33.22,2081.6,Lateritic Clay,Weathered Basalt,1
+"Tiruchirappalli, Tamil Nadu",62.78,0.532,31.54,1844.0,Glacial Moraine,Sedimentary Shale,0
+"Kodaikanal, Tamil Nadu",135.8,0.572,26.05,520.4,Hill Forest Loam,Granitic Gneiss,0
+"Vellore, Tamil Nadu",169.75,0.54,17.34,1325.8,Sandy Micaceous Loam,Fractured Schist,0
+"Tirunelveli, Tamil Nadu",105.8,0.446,19.04,2168.8,Alluvial Silt,Weathered Basalt,0
+"Wayanad, Kerala",78.48,0.359,13.79,1056.6,Lateritic Clay,Sedimentary Shale,0
+"Idukki, Kerala",107.27,0.487,3.03,1582.7,Glacial Moraine,Granitic Gneiss,0
+"Kochi, Kerala",130.05,0.46,16.58,1260.6,Hill Forest Loam,Fractured Schist,0
+"Mumbai, Maharashtra",117.65,0.446,14.67,46.3,Sandy Micaceous Loam,Weathered Basalt,0
+"Pune, Maharashtra",51.87,0.323,38.77,595.9,Alluvial Silt,Sedimentary Shale,0
+"Bengaluru, Karnataka",67.8,0.352,21.71,2003.1,Lateritic Clay,Granitic Gneiss,0
+"Kodagu (Coorg), Karnataka",137.95,0.598,17.2,408.9,Glacial Moraine,Fractured Schist,0
+"Joshimath, Uttarakhand",112.31,0.518,32.5,1629.5,Hill Forest Loam,Weathered Basalt,0
+"Dehradun, Uttarakhand",28.0,0.235,12.69,953.2,Sandy Micaceous Loam,Sedimentary Shale,0
+"Shimla, Himachal Pradesh",58.04,0.422,37.4,628.1,Alluvial Silt,Granitic Gneiss,0
+"Srinagar, Jammu & Kashmir",94.06,0.35,13.37,734.4,Lateritic Clay,Fractured Schist,0
+"Guwahati, Assam",39.17,0.353,34.12,1950.0,Glacial Moraine,Weathered Basalt,0
+"Darjeeling, West Bengal",36.59,0.317,32.23,291.6,Hill Forest Loam,Sedimentary Shale,0
+"Kolkata, West Bengal",114.1,0.328,11.36,1134.6,Sandy Micaceous Loam,Granitic Gneiss,0
+"Bhubaneswar, Odisha",162.58,0.503,37.68,1723.8,Alluvial Silt,Fractured Schist,1
+"Patna, Bihar",11.71,0.235,27.24,643.1,Lateritic Clay,Weathered Basalt,0
+"New Delhi, Delhi",164.03,0.52,39.62,1312.3,Glacial Moraine,Sedimentary Shale,1
+"Hyderabad, Telangana",76.85,0.36,10.09,94.8,Hill Forest Loam,Granitic Gneiss,0
+"Ahmedabad, Gujarat",40.33,0.268,35.93,1621.7,Sandy Micaceous Loam,Fractured Schist,0
+"Gangtok, Sikkim",41.14,0.181,6.9,1456.6,Alluvial Silt,Weathered Basalt,0
+"Chennai, Tamil Nadu",49.26,0.267,41.18,1319.9,Lateritic Clay,Sedimentary Shale,0
+"Coimbatore, Tamil Nadu",104.39,0.321,21.18,232.4,Glacial Moraine,Granitic Gneiss,0
+"Ooty (Nilgiris), Tamil Nadu",155.08,0.585,21.81,427.9,Hill Forest Loam,Fractured Schist,0
+"Cuddalore, Tamil Nadu",103.34,0.543,14.67,806.3,Sandy Micaceous Loam,Weathered Basalt,0
+"Thanjavur, Tamil Nadu",117.67,0.471,24.4,2259.9,Alluvial Silt,Sedimentary Shale,0
+"Madurai, Tamil Nadu",21.92,0.262,41.18,2140.5,Lateritic Clay,Granitic Gneiss,0
+"Tiruchirappalli, Tamil Nadu",30.04,0.341,22.39,2125.0,Glacial Moraine,Fractured Schist,0
+"Kodaikanal, Tamil Nadu",40.81,0.309,40.74,621.7,Hill Forest Loam,Weathered Basalt,0
+"Vellore, Tamil Nadu",23.91,0.148,30.89,2027.7,Sandy Micaceous Loam,Sedimentary Shale,0
+"Tirunelveli, Tamil Nadu",86.71,0.553,14.61,247.8,Alluvial Silt,Granitic Gneiss,0
+"Wayanad, Kerala",9.18,0.391,35.2,816.9,Lateritic Clay,Fractured Schist,0
+"Idukki, Kerala",33.55,0.345,21.59,776.4,Glacial Moraine,Weathered Basalt,0
+"Kochi, Kerala",139.05,0.484,39.91,1590.8,Hill Forest Loam,Sedimentary Shale,1
+"Mumbai, Maharashtra",45.1,0.297,21.11,2076.3,Sandy Micaceous Loam,Granitic Gneiss,0
+"Pune, Maharashtra",75.59,0.287,27.86,723.0,Alluvial Silt,Fractured Schist,0
+"Bengaluru, Karnataka",108.32,0.472,19.57,1571.5,Lateritic Clay,Weathered Basalt,0
+"Kodagu (Coorg), Karnataka",42.1,0.366,36.22,1194.7,Glacial Moraine,Sedimentary Shale,0
+"Joshimath, Uttarakhand",35.03,0.381,19.8,1824.5,Hill Forest Loam,Granitic Gneiss,0
+"Dehradun, Uttarakhand",120.2,0.508,3.44,757.1,Sandy Micaceous Loam,Fractured Schist,0
+"Shimla, Himachal Pradesh",58.73,0.332,14.01,1797.3,Alluvial Silt,Weathered Basalt,0
+"Srinagar, Jammu & Kashmir",28.23,0.327,9.48,479.0,Lateritic Clay,Sedimentary Shale,0
+"Guwahati, Assam",160.13,0.511,31.39,1687.0,Glacial Moraine,Granitic Gneiss,1
+"Darjeeling, West Bengal",112.27,0.528,15.09,1069.2,Hill Forest Loam,Fractured Schist,0
+"Kolkata, West Bengal",191.58,0.726,40.44,623.9,Sandy Micaceous Loam,Weathered Basalt,1
+"Bhubaneswar, Odisha",100.28,0.488,13.77,723.7,Alluvial Silt,Sedimentary Shale,0
+"Patna, Bihar",86.98,0.472,34.05,1795.0,Lateritic Clay,Granitic Gneiss,1
+"New Delhi, Delhi",140.27,0.573,28.17,1296.1,Glacial Moraine,Fractured Schist,1
+"Hyderabad, Telangana",82.28,0.345,5.15,270.9,Hill Forest Loam,Weathered Basalt,0
+"Ahmedabad, Gujarat",28.33,0.321,4.57,1501.1,Sandy Micaceous Loam,Sedimentary Shale,0
+"Gangtok, Sikkim",90.91,0.343,32.1,1761.1,Alluvial Silt,Granitic Gneiss,0
+"Chennai, Tamil Nadu",84.95,0.496,22.83,1527.5,Lateritic Clay,Fractured Schist,0
+"Coimbatore, Tamil Nadu",15.76,0.23,36.94,576.5,Glacial Moraine,Weathered Basalt,0
+"Ooty (Nilgiris), Tamil Nadu",13.41,0.351,8.37,481.8,Hill Forest Loam,Sedimentary Shale,0
+"Cuddalore, Tamil Nadu",38.17,0.284,38.99,2150.1,Sandy Micaceous Loam,Granitic Gneiss,0
+"Thanjavur, Tamil Nadu",39.6,0.333,32.45,399.5,Alluvial Silt,Fractured Schist,0
+"Madurai, Tamil Nadu",39.97,0.311,18.36,1228.7,Lateritic Clay,Weathered Basalt,0
+"Tiruchirappalli, Tamil Nadu",224.4,0.685,19.53,1686.3,Glacial Moraine,Sedimentary Shale,1
+"Kodaikanal, Tamil Nadu",116.66,0.496,21.64,1542.3,Hill Forest Loam,Granitic Gneiss,0
+"Vellore, Tamil Nadu",75.06,0.307,40.15,2067.7,Sandy Micaceous Loam,Fractured Schist,0
+"Tirunelveli, Tamil Nadu",33.04,0.274,7.49,1098.4,Alluvial Silt,Weathered Basalt,0
+"Wayanad, Kerala",125.31,0.643,39.62,494.0,Lateritic Clay,Sedimentary Shale,1
+"Idukki, Kerala",49.24,0.289,5.72,1169.2,Glacial Moraine,Granitic Gneiss,0
+"Kochi, Kerala",31.72,0.291,10.97,163.5,Hill Forest Loam,Fractured Schist,0
+"Mumbai, Maharashtra",212.88,0.782,28.1,1345.0,Sandy Micaceous Loam,Weathered Basalt,1
+"Pune, Maharashtra",105.84,0.597,23.29,889.7,Alluvial Silt,Sedimentary Shale,0
+"Bengaluru, Karnataka",105.41,0.34,38.19,1058.3,Lateritic Clay,Granitic Gneiss,1
+"Kodagu (Coorg), Karnataka",201.78,0.714,14.57,973.0,Glacial Moraine,Fractured Schist,1
+"Joshimath, Uttarakhand",198.23,0.7,34.57,625.5,Hill Forest Loam,Weathered Basalt,1
+"Dehradun, Uttarakhand",46.9,0.323,38.45,376.0,Sandy Micaceous Loam,Sedimentary Shale,0
+"Shimla, Himachal Pradesh",5.92,0.288,22.98,2183.2,Alluvial Silt,Granitic Gneiss,0
+"Srinagar, Jammu & Kashmir",44.43,0.266,21.29,909.0,Lateritic Clay,Fractured Schist,0
+"Guwahati, Assam",107.12,0.54,40.89,2211.7,Glacial Moraine,Weathered Basalt,1
+"Darjeeling, West Bengal",129.42,0.517,14.25,1267.6,Hill Forest Loam,Sedimentary Shale,0
+"Kolkata, West Bengal",56.3,0.357,37.67,1732.1,Sandy Micaceous Loam,Granitic Gneiss,0
+"Bhubaneswar, Odisha",26.0,0.209,22.5,1301.6,Alluvial Silt,Fractured Schist,0
+"Patna, Bihar",47.17,0.326,5.3,1856.9,Lateritic Clay,Weathered Basalt,0
+"New Delhi, Delhi",74.69,0.345,12.53,614.8,Glacial Moraine,Sedimentary Shale,0
+"Hyderabad, Telangana",67.18,0.481,33.77,2218.6,Hill Forest Loam,Granitic Gneiss,0
+"Ahmedabad, Gujarat",100.9,0.581,34.38,659.1,Sandy Micaceous Loam,Fractured Schist,0
+"Gangtok, Sikkim",57.35,0.407,34.83,222.2,Alluvial Silt,Weathered Basalt,0
+"Chennai, Tamil Nadu",42.85,0.313,3.36,1900.6,Lateritic Clay,Sedimentary Shale,0
+"Coimbatore, Tamil Nadu",130.93,0.47,10.94,1863.0,Glacial Moraine,Granitic Gneiss,0
+"Ooty (Nilgiris), Tamil Nadu",276.38,0.819,26.79,1490.6,Hill Forest Loam,Fractured Schist,1
+"Cuddalore, Tamil Nadu",53.4,0.363,23.53,2284.6,Sandy Micaceous Loam,Weathered Basalt,0
+"Thanjavur, Tamil Nadu",98.63,0.432,17.97,1979.1,Alluvial Silt,Sedimentary Shale,0
+"Madurai, Tamil Nadu",26.88,0.266,8.67,881.4,Lateritic Clay,Granitic Gneiss,0
+"Tiruchirappalli, Tamil Nadu",197.64,0.706,39.81,2060.5,Glacial Moraine,Fractured Schist,1
+"Kodaikanal, Tamil Nadu",85.24,0.415,38.23,139.3,Hill Forest Loam,Weathered Basalt,0
+"Vellore, Tamil Nadu",143.75,0.515,22.29,1694.3,Sandy Micaceous Loam,Sedimentary Shale,0
+"Tirunelveli, Tamil Nadu",81.6,0.457,13.43,201.4,Alluvial Silt,Granitic Gneiss,0
+"Wayanad, Kerala",35.06,0.333,20.11,2501.4,Lateritic Clay,Fractured Schist,0
+"Idukki, Kerala",105.24,0.543,20.31,1215.2,Glacial Moraine,Weathered Basalt,0
+"Kochi, Kerala",185.01,0.594,4.26,608.3,Hill Forest Loam,Sedimentary Shale,0
+"Mumbai, Maharashtra",18.05,0.298,24.98,760.3,Sandy Micaceous Loam,Granitic Gneiss,0
+"Pune, Maharashtra",75.63,0.415,4.7,276.8,Alluvial Silt,Fractured Schist,0
+"Bengaluru, Karnataka",107.58,0.433,34.88,1673.4,Lateritic Clay,Weathered Basalt,1
+"Kodagu (Coorg), Karnataka",97.42,0.443,21.14,1877.8,Glacial Moraine,Sedimentary Shale,0
+"Joshimath, Uttarakhand",20.0,0.234,31.43,963.9,Hill Forest Loam,Granitic Gneiss,0
+"Dehradun, Uttarakhand",126.84,0.557,39.81,223.4,Sandy Micaceous Loam,Fractured Schist,0
+"Shimla, Himachal Pradesh",91.55,0.316,5.3,496.3,Alluvial Silt,Weathered Basalt,0
+"Srinagar, Jammu & Kashmir",58.48,0.297,31.96,1619.2,Lateritic Clay,Sedimentary Shale,0
+"Guwahati, Assam",67.11,0.452,4.92,1314.5,Glacial Moraine,Granitic Gneiss,0
+"Darjeeling, West Bengal",49.14,0.397,28.24,784.2,Hill Forest Loam,Fractured Schist,0
+"Kolkata, West Bengal",325.76,0.951,14.34,2351.5,Sandy Micaceous Loam,Weathered Basalt,1
+"Bhubaneswar, Odisha",217.07,0.645,5.13,412.6,Alluvial Silt,Sedimentary Shale,0
+"Patna, Bihar",87.52,0.594,9.41,1050.8,Lateritic Clay,Granitic Gneiss,0
+"New Delhi, Delhi",274.29,0.96,15.1,1778.9,Glacial Moraine,Fractured Schist,1
+"Hyderabad, Telangana",71.48,0.407,31.18,731.1,Hill Forest Loam,Weathered Basalt,0
+"Ahmedabad, Gujarat",130.02,0.522,14.18,64.7,Sandy Micaceous Loam,Sedimentary Shale,0
+"Gangtok, Sikkim",69.86,0.291,35.58,1247.8,Alluvial Silt,Granitic Gneiss,0
+"Chennai, Tamil Nadu",26.93,0.313,18.85,2598.3,Lateritic Clay,Fractured Schist,0
+"Coimbatore, Tamil Nadu",190.39,0.677,38.34,1394.2,Glacial Moraine,Weathered Basalt,1
+"Ooty (Nilgiris), Tamil Nadu",66.09,0.489,36.33,121.2,Hill Forest Loam,Sedimentary Shale,0
+"Cuddalore, Tamil Nadu",123.1,0.47,11.26,2238.3,Sandy Micaceous Loam,Granitic Gneiss,0
+"Thanjavur, Tamil Nadu",212.24,0.733,25.73,99.0,Alluvial Silt,Fractured Schist,1
+"Madurai, Tamil Nadu",17.98,0.284,22.78,2019.0,Lateritic Clay,Weathered Basalt,0
+"Tiruchirappalli, Tamil Nadu",286.12,0.928,4.35,2511.0,Glacial Moraine,Sedimentary Shale,1
+"Kodaikanal, Tamil Nadu",39.64,0.354,36.06,1047.9,Hill Forest Loam,Granitic Gneiss,0
+"Vellore, Tamil Nadu",27.74,0.315,14.25,2163.6,Sandy Micaceous Loam,Fractured Schist,0
+"Tirunelveli, Tamil Nadu",213.27,0.621,6.75,1564.0,Alluvial Silt,Weathered Basalt,0
+"Wayanad, Kerala",98.76,0.354,10.6,327.9,Lateritic Clay,Sedimentary Shale,0
+"Idukki, Kerala",102.38,0.396,30.11,519.8,Glacial Moraine,Granitic Gneiss,0
+"Kochi, Kerala",108.67,0.419,32.06,152.3,Hill Forest Loam,Fractured Schist,0
+"Mumbai, Maharashtra",88.24,0.485,30.2,878.1,Sandy Micaceous Loam,Weathered Basalt,0
+"Pune, Maharashtra",105.45,0.294,14.88,2341.6,Alluvial Silt,Sedimentary Shale,0
+"Bengaluru, Karnataka",141.28,0.527,32.98,1093.7,Lateritic Clay,Granitic Gneiss,1
+"Kodagu (Coorg), Karnataka",138.45,0.529,35.97,370.7,Glacial Moraine,Fractured Schist,1
+"Joshimath, Uttarakhand",98.75,0.488,28.86,2069.8,Hill Forest Loam,Weathered Basalt,0
+"Dehradun, Uttarakhand",196.26,0.57,11.44,561.0,Sandy Micaceous Loam,Sedimentary Shale,0
+"Shimla, Himachal Pradesh",244.51,0.796,20.03,533.5,Alluvial Silt,Granitic Gneiss,1
+"Srinagar, Jammu & Kashmir",69.68,0.351,5.4,2391.2,Lateritic Clay,Fractured Schist,0
+"Guwahati, Assam",78.8,0.424,11.7,2510.7,Glacial Moraine,Weathered Basalt,0
+"Darjeeling, West Bengal",107.1,0.517,40.11,1391.1,Hill Forest Loam,Sedimentary Shale,0
+"Kolkata, West Bengal",23.52,0.271,4.57,44.4,Sandy Micaceous Loam,Granitic Gneiss,0
+"Bhubaneswar, Odisha",140.29,0.608,3.18,2399.8,Alluvial Silt,Fractured Schist,0
+"Patna, Bihar",308.34,0.857,3.51,264.9,Lateritic Clay,Weathered Basalt,1
+"New Delhi, Delhi",63.68,0.351,9.96,826.7,Glacial Moraine,Sedimentary Shale,0
+"Hyderabad, Telangana",108.87,0.502,24.42,487.2,Hill Forest Loam,Granitic Gneiss,0
+"Ahmedabad, Gujarat",17.98,0.282,30.71,1719.4,Sandy Micaceous Loam,Fractured Schist,0
+"Gangtok, Sikkim",333.19,0.815,30.97,1509.2,Alluvial Silt,Weathered Basalt,1
+"Chennai, Tamil Nadu",61.54,0.402,27.4,2534.9,Lateritic Clay,Sedimentary Shale,0
+"Coimbatore, Tamil Nadu",380.0,0.96,11.93,2411.1,Glacial Moraine,Granitic Gneiss,1
+"Ooty (Nilgiris), Tamil Nadu",25.57,0.296,29.17,2494.6,Hill Forest Loam,Fractured Schist,0
+"Cuddalore, Tamil Nadu",127.69,0.394,6.95,2295.5,Sandy Micaceous Loam,Weathered Basalt,0
+"Thanjavur, Tamil Nadu",25.97,0.314,26.95,736.3,Alluvial Silt,Sedimentary Shale,0
+"Madurai, Tamil Nadu",27.52,0.354,39.13,409.9,Lateritic Clay,Granitic Gneiss,0
+"Tiruchirappalli, Tamil Nadu",89.68,0.388,16.5,2376.3,Glacial Moraine,Fractured Schist,0
+"Kodaikanal, Tamil Nadu",197.16,0.824,32.71,721.2,Hill Forest Loam,Weathered Basalt,1
+"Vellore, Tamil Nadu",87.01,0.476,23.66,665.0,Sandy Micaceous Loam,Sedimentary Shale,0
+"Tirunelveli, Tamil Nadu",156.61,0.481,6.87,736.6,Alluvial Silt,Granitic Gneiss,0
+"Wayanad, Kerala",62.37,0.409,17.88,2544.2,Lateritic Clay,Fractured Schist,0
+"Idukki, Kerala",121.59,0.45,23.57,988.6,Glacial Moraine,Weathered Basalt,0
+"Kochi, Kerala",136.16,0.528,24.11,1601.9,Hill Forest Loam,Sedimentary Shale,0
+"Mumbai, Maharashtra",47.11,0.424,32.26,1002.4,Sandy Micaceous Loam,Granitic Gneiss,0
+"Pune, Maharashtra",27.49,0.313,10.43,119.2,Alluvial Silt,Fractured Schist,0
+"Bengaluru, Karnataka",14.04,0.243,10.13,1585.4,Lateritic Clay,Weathered Basalt,0
+"Kodagu (Coorg), Karnataka",97.8,0.423,24.0,1106.7,Glacial Moraine,Sedimentary Shale,0
+"Joshimath, Uttarakhand",66.78,0.276,24.37,812.0,Hill Forest Loam,Granitic Gneiss,0
+"Dehradun, Uttarakhand",245.09,0.75,23.79,1192.6,Sandy Micaceous Loam,Fractured Schist,1
+"Shimla, Himachal Pradesh",49.61,0.321,25.97,2266.6,Alluvial Silt,Weathered Basalt,0
+"Srinagar, Jammu & Kashmir",176.22,0.691,21.06,1361.2,Lateritic Clay,Sedimentary Shale,1
+"Guwahati, Assam",215.91,0.639,14.22,110.5,Glacial Moraine,Granitic Gneiss,1
+"Darjeeling, West Bengal",17.17,0.283,30.16,1215.4,Hill Forest Loam,Fractured Schist,0
+"Kolkata, West Bengal",11.46,0.258,6.83,1724.2,Sandy Micaceous Loam,Weathered Basalt,0
+"Bhubaneswar, Odisha",240.95,0.804,36.22,1204.2,Alluvial Silt,Sedimentary Shale,1
+"Patna, Bihar",86.84,0.328,31.26,750.0,Lateritic Clay,Granitic Gneiss,0
+"New Delhi, Delhi",89.49,0.577,10.67,2250.3,Glacial Moraine,Fractured Schist,0
+"Hyderabad, Telangana",158.61,0.604,4.48,1069.9,Hill Forest Loam,Weathered Basalt,0
+"Ahmedabad, Gujarat",184.54,0.737,11.4,1550.1,Sandy Micaceous Loam,Sedimentary Shale,0
+"Gangtok, Sikkim",212.84,0.607,13.66,1636.3,Alluvial Silt,Granitic Gneiss,0
+"Chennai, Tamil Nadu",55.72,0.399,15.32,2169.5,Lateritic Clay,Fractured Schist,0
+"Coimbatore, Tamil Nadu",98.33,0.276,20.97,758.7,Glacial Moraine,Weathered Basalt,0
+"Ooty (Nilgiris), Tamil Nadu",152.69,0.457,33.77,1285.9,Hill Forest Loam,Sedimentary Shale,0
+"Cuddalore, Tamil Nadu",36.79,0.338,9.14,1521.1,Sandy Micaceous Loam,Granitic Gneiss,0
+"Thanjavur, Tamil Nadu",36.07,0.352,36.0,1604.3,Alluvial Silt,Fractured Schist,0
+"Madurai, Tamil Nadu",60.24,0.394,4.05,361.9,Lateritic Clay,Weathered Basalt,0
+"Tiruchirappalli, Tamil Nadu",49.9,0.226,17.0,2549.2,Glacial Moraine,Sedimentary Shale,0
+"Kodaikanal, Tamil Nadu",18.43,0.408,12.93,865.3,Hill Forest Loam,Granitic Gneiss,0
+"Vellore, Tamil Nadu",117.28,0.378,29.96,2011.1,Sandy Micaceous Loam,Fractured Schist,0
+"Tirunelveli, Tamil Nadu",64.83,0.365,4.55,2290.2,Alluvial Silt,Weathered Basalt,0
+"Wayanad, Kerala",101.67,0.412,10.75,1475.4,Lateritic Clay,Sedimentary Shale,0
+"Idukki, Kerala",157.85,0.584,28.83,1516.0,Glacial Moraine,Granitic Gneiss,1
+"Kochi, Kerala",136.74,0.531,22.26,2128.2,Hill Forest Loam,Fractured Schist,0
+"Mumbai, Maharashtra",64.25,0.459,37.22,1175.6,Sandy Micaceous Loam,Weathered Basalt,0
+"Pune, Maharashtra",127.43,0.471,39.38,157.1,Alluvial Silt,Sedimentary Shale,0
+"Bengaluru, Karnataka",169.73,0.688,7.23,1140.5,Lateritic Clay,Granitic Gneiss,0
+"Kodagu (Coorg), Karnataka",136.47,0.489,13.1,639.1,Glacial Moraine,Fractured Schist,0
+"Joshimath, Uttarakhand",69.56,0.302,32.93,450.5,Hill Forest Loam,Weathered Basalt,0
+"Dehradun, Uttarakhand",62.57,0.174,17.63,234.6,Sandy Micaceous Loam,Sedimentary Shale,0
+"Shimla, Himachal Pradesh",43.73,0.239,32.79,1542.0,Alluvial Silt,Granitic Gneiss,0
+"Srinagar, Jammu & Kashmir",32.86,0.198,6.42,423.3,Lateritic Clay,Fractured Schist,0
+"Guwahati, Assam",150.31,0.462,32.16,1104.9,Glacial Moraine,Weathered Basalt,1
+"Darjeeling, West Bengal",74.96,0.382,6.8,2513.4,Hill Forest Loam,Sedimentary Shale,0
+"Kolkata, West Bengal",52.0,0.316,29.79,1795.0,Sandy Micaceous Loam,Granitic Gneiss,0
+"Bhubaneswar, Odisha",38.73,0.425,24.79,310.7,Alluvial Silt,Fractured Schist,0
+"Patna, Bihar",148.73,0.556,8.85,2521.6,Lateritic Clay,Weathered Basalt,0
+"New Delhi, Delhi",49.76,0.37,12.16,547.4,Glacial Moraine,Sedimentary Shale,0
+"Hyderabad, Telangana",234.82,0.805,34.48,253.7,Hill Forest Loam,Granitic Gneiss,1
+"Ahmedabad, Gujarat",53.02,0.396,24.66,1023.0,Sandy Micaceous Loam,Fractured Schist,0
+"Gangtok, Sikkim",39.14,0.23,13.52,1389.2,Alluvial Silt,Weathered Basalt,0
+"Chennai, Tamil Nadu",92.98,0.416,21.16,813.2,Lateritic Clay,Sedimentary Shale,0
+"Coimbatore, Tamil Nadu",89.4,0.238,22.32,1617.1,Glacial Moraine,Granitic Gneiss,0
+"Ooty (Nilgiris), Tamil Nadu",156.68,0.536,28.93,1743.5,Hill Forest Loam,Fractured Schist,0
+"Cuddalore, Tamil Nadu",42.11,0.318,5.04,1397.6,Sandy Micaceous Loam,Weathered Basalt,0
+"Thanjavur, Tamil Nadu",221.43,0.69,36.29,1284.1,Alluvial Silt,Sedimentary Shale,1
+"Madurai, Tamil Nadu",107.59,0.484,37.48,1113.7,Lateritic Clay,Granitic Gneiss,1
+"Tiruchirappalli, Tamil Nadu",169.47,0.604,23.26,151.9,Glacial Moraine,Fractured Schist,1
+"Kodaikanal, Tamil Nadu",277.44,0.877,20.16,1904.7,Hill Forest Loam,Weathered Basalt,1
+"Vellore, Tamil Nadu",89.88,0.453,32.03,2071.6,Sandy Micaceous Loam,Sedimentary Shale,0
+"Tirunelveli, Tamil Nadu",36.63,0.207,23.35,341.3,Alluvial Silt,Granitic Gneiss,0
+"Wayanad, Kerala",60.09,0.334,19.98,2003.8,Lateritic Clay,Fractured Schist,0
+"Idukki, Kerala",81.41,0.442,16.65,1262.3,Glacial Moraine,Weathered Basalt,0
+"Kochi, Kerala",173.24,0.658,35.22,1224.9,Hill Forest Loam,Sedimentary Shale,1
+"Mumbai, Maharashtra",53.24,0.342,20.07,856.4,Sandy Micaceous Loam,Granitic Gneiss,0
+"Pune, Maharashtra",58.44,0.416,28.42,1930.3,Alluvial Silt,Fractured Schist,0
+"Bengaluru, Karnataka",57.04,0.244,15.18,1083.2,Lateritic Clay,Weathered Basalt,0
+"Kodagu (Coorg), Karnataka",166.72,0.505,4.7,915.2,Glacial Moraine,Sedimentary Shale,0
+"Joshimath, Uttarakhand",50.18,0.436,17.89,1887.4,Hill Forest Loam,Granitic Gneiss,0
+"Dehradun, Uttarakhand",130.35,0.426,27.55,752.1,Sandy Micaceous Loam,Fractured Schist,0
+"Shimla, Himachal Pradesh",20.54,0.102,36.39,2448.1,Alluvial Silt,Weathered Basalt,0
+"Srinagar, Jammu & Kashmir",88.22,0.391,7.17,50.8,Lateritic Clay,Sedimentary Shale,0
+"Guwahati, Assam",220.14,0.736,3.9,790.9,Glacial Moraine,Granitic Gneiss,1
+"Darjeeling, West Bengal",29.17,0.26,38.4,1925.3,Hill Forest Loam,Fractured Schist,0
+"Kolkata, West Bengal",107.12,0.498,11.2,1360.7,Sandy Micaceous Loam,Weathered Basalt,0
+"Bhubaneswar, Odisha",178.7,0.443,39.64,2516.0,Alluvial Silt,Sedimentary Shale,1
+"Patna, Bihar",99.28,0.385,9.41,608.8,Lateritic Clay,Granitic Gneiss,0
+"New Delhi, Delhi",30.51,0.242,7.36,1404.6,Glacial Moraine,Fractured Schist,0
+"Hyderabad, Telangana",56.7,0.409,10.11,2078.0,Hill Forest Loam,Weathered Basalt,0
+"Ahmedabad, Gujarat",75.74,0.53,31.74,1454.3,Sandy Micaceous Loam,Sedimentary Shale,0
+"Gangtok, Sikkim",131.87,0.568,27.19,1132.7,Alluvial Silt,Granitic Gneiss,0
+"Chennai, Tamil Nadu",64.16,0.413,20.86,1017.4,Lateritic Clay,Fractured Schist,0
+"Coimbatore, Tamil Nadu",26.76,0.226,13.59,1797.7,Glacial Moraine,Weathered Basalt,0
+"Ooty (Nilgiris), Tamil Nadu",153.89,0.365,7.57,1117.3,Hill Forest Loam,Sedimentary Shale,0
+"Cuddalore, Tamil Nadu",199.7,0.739,26.49,1005.5,Sandy Micaceous Loam,Granitic Gneiss,1
+"Thanjavur, Tamil Nadu",83.36,0.496,27.7,2193.3,Alluvial Silt,Fractured Schist,0
+"Madurai, Tamil Nadu",138.51,0.616,5.79,509.7,Lateritic Clay,Weathered Basalt,0
+"Tiruchirappalli, Tamil Nadu",38.97,0.313,41.73,1000.2,Glacial Moraine,Sedimentary Shale,0
+"Kodaikanal, Tamil Nadu",83.09,0.219,10.58,262.6,Hill Forest Loam,Granitic Gneiss,0
+"Vellore, Tamil Nadu",133.99,0.593,31.16,125.9,Sandy Micaceous Loam,Fractured Schist,0
+"Tirunelveli, Tamil Nadu",27.98,0.265,15.91,2202.4,Alluvial Silt,Weathered Basalt,0
+"Wayanad, Kerala",230.56,0.719,39.85,2098.0,Lateritic Clay,Sedimentary Shale,1
+"Idukki, Kerala",142.13,0.476,25.11,1676.9,Glacial Moraine,Granitic Gneiss,1
+"Kochi, Kerala",111.77,0.367,34.42,44.1,Hill Forest Loam,Fractured Schist,0
+"Mumbai, Maharashtra",113.74,0.419,16.09,740.7,Sandy Micaceous Loam,Weathered Basalt,0
+"Pune, Maharashtra",127.56,0.39,22.35,1360.7,Alluvial Silt,Sedimentary Shale,0
+"Bengaluru, Karnataka",54.35,0.293,8.49,1031.3,Lateritic Clay,Granitic Gneiss,0
+"Kodagu (Coorg), Karnataka",146.52,0.502,20.22,1817.4,Glacial Moraine,Fractured Schist,1
+"Joshimath, Uttarakhand",35.52,0.299,17.49,2036.7,Hill Forest Loam,Weathered Basalt,0
+"Dehradun, Uttarakhand",125.1,0.514,19.51,2147.8,Sandy Micaceous Loam,Sedimentary Shale,0
+"Shimla, Himachal Pradesh",126.62,0.487,25.06,1040.4,Alluvial Silt,Granitic Gneiss,0
+"Srinagar, Jammu & Kashmir",174.84,0.619,31.74,2131.6,Lateritic Clay,Fractured Schist,1
+"Guwahati, Assam",225.99,0.804,36.3,1204.1,Glacial Moraine,Weathered Basalt,1
+"Darjeeling, West Bengal",29.68,0.267,11.57,2285.0,Hill Forest Loam,Sedimentary Shale,0
+"Kolkata, West Bengal",58.02,0.352,31.68,1716.9,Sandy Micaceous Loam,Granitic Gneiss,0
+"Bhubaneswar, Odisha",116.58,0.514,35.53,2440.3,Alluvial Silt,Fractured Schist,1
+"Patna, Bihar",65.32,0.334,30.04,1738.6,Lateritic Clay,Weathered Basalt,0
+"New Delhi, Delhi",168.79,0.589,32.33,984.3,Glacial Moraine,Sedimentary Shale,1
+"Hyderabad, Telangana",296.56,0.774,37.48,1108.3,Hill Forest Loam,Granitic Gneiss,1
+"Ahmedabad, Gujarat",15.81,0.26,7.42,329.3,Sandy Micaceous Loam,Fractured Schist,0
+"Gangtok, Sikkim",165.97,0.557,20.58,65.7,Alluvial Silt,Weathered Basalt,0
+"Chennai, Tamil Nadu",89.67,0.501,37.03,1872.8,Lateritic Clay,Sedimentary Shale,1
+"Coimbatore, Tamil Nadu",31.9,0.164,4.63,2258.0,Glacial Moraine,Granitic Gneiss,0
+"Ooty (Nilgiris), Tamil Nadu",380.0,0.96,15.15,392.7,Hill Forest Loam,Fractured Schist,1
+"Cuddalore, Tamil Nadu",196.6,0.629,5.71,2428.0,Sandy Micaceous Loam,Weathered Basalt,0
+"Thanjavur, Tamil Nadu",28.44,0.259,34.79,1587.8,Alluvial Silt,Sedimentary Shale,0
+"Madurai, Tamil Nadu",70.72,0.29,32.79,2544.1,Lateritic Clay,Granitic Gneiss,0
+"Tiruchirappalli, Tamil Nadu",32.31,0.333,5.12,422.6,Glacial Moraine,Fractured Schist,0
+"Kodaikanal, Tamil Nadu",114.2,0.532,29.17,955.0,Hill Forest Loam,Weathered Basalt,0
+"Vellore, Tamil Nadu",101.61,0.54,34.16,2105.5,Sandy Micaceous Loam,Sedimentary Shale,0
+"Tirunelveli, Tamil Nadu",108.79,0.568,21.9,541.7,Alluvial Silt,Granitic Gneiss,0
+"Wayanad, Kerala",91.07,0.485,6.27,1018.6,Lateritic Clay,Fractured Schist,0
+"Idukki, Kerala",113.15,0.406,28.47,487.5,Glacial Moraine,Weathered Basalt,0
+"Kochi, Kerala",34.39,0.33,41.46,399.6,Hill Forest Loam,Sedimentary Shale,0
+"Mumbai, Maharashtra",18.8,0.265,7.37,991.7,Sandy Micaceous Loam,Granitic Gneiss,0
+"Pune, Maharashtra",46.47,0.287,34.56,2252.3,Alluvial Silt,Fractured Schist,0
+"Bengaluru, Karnataka",83.62,0.507,16.84,1879.9,Lateritic Clay,Weathered Basalt,0
+"Kodagu (Coorg), Karnataka",40.61,0.264,16.54,1778.9,Glacial Moraine,Sedimentary Shale,0
+"Joshimath, Uttarakhand",112.9,0.417,19.72,1776.4,Hill Forest Loam,Granitic Gneiss,0
+"Dehradun, Uttarakhand",218.25,0.758,6.2,1772.7,Sandy Micaceous Loam,Fractured Schist,0
+"Shimla, Himachal Pradesh",339.37,0.891,31.38,749.1,Alluvial Silt,Weathered Basalt,1
+"Srinagar, Jammu & Kashmir",119.57,0.529,31.51,431.5,Lateritic Clay,Sedimentary Shale,0
+"Guwahati, Assam",49.15,0.516,9.67,330.7,Glacial Moraine,Granitic Gneiss,0
+"Darjeeling, West Bengal",232.84,0.738,37.53,2005.6,Hill Forest Loam,Fractured Schist,1
+"Kolkata, West Bengal",282.67,0.799,37.25,319.7,Sandy Micaceous Loam,Weathered Basalt,1
+"Bhubaneswar, Odisha",83.46,0.374,20.41,836.5,Alluvial Silt,Sedimentary Shale,0
+"Patna, Bihar",70.95,0.234,39.47,1873.6,Lateritic Clay,Granitic Gneiss,0
+"New Delhi, Delhi",191.54,0.547,12.92,1627.4,Glacial Moraine,Fractured Schist,1
+"Hyderabad, Telangana",24.81,0.291,39.47,2302.7,Hill Forest Loam,Weathered Basalt,0
+"Ahmedabad, Gujarat",83.44,0.561,38.95,2359.6,Sandy Micaceous Loam,Sedimentary Shale,0
+"Gangtok, Sikkim",212.56,0.717,17.85,1629.9,Alluvial Silt,Granitic Gneiss,1
+"Chennai, Tamil Nadu",5.0,0.265,9.82,2597.4,Lateritic Clay,Fractured Schist,0
+"Coimbatore, Tamil Nadu",27.35,0.128,9.96,41.6,Glacial Moraine,Weathered Basalt,0
+"Ooty (Nilgiris), Tamil Nadu",305.07,0.852,31.16,1813.8,Hill Forest Loam,Sedimentary Shale,1
+"Cuddalore, Tamil Nadu",26.87,0.466,23.04,79.0,Sandy Micaceous Loam,Granitic Gneiss,0
+"Thanjavur, Tamil Nadu",113.55,0.388,36.0,1566.7,Alluvial Silt,Fractured Schist,0
+"Madurai, Tamil Nadu",48.06,0.378,36.06,2137.6,Lateritic Clay,Weathered Basalt,0
+"Tiruchirappalli, Tamil Nadu",180.93,0.681,4.6,2012.0,Glacial Moraine,Sedimentary Shale,0
+"Kodaikanal, Tamil Nadu",30.56,0.236,18.22,1072.0,Hill Forest Loam,Granitic Gneiss,0
+"Vellore, Tamil Nadu",152.1,0.543,36.64,576.7,Sandy Micaceous Loam,Fractured Schist,0
+"Tirunelveli, Tamil Nadu",123.6,0.735,22.15,674.0,Alluvial Silt,Weathered Basalt,0
+"Wayanad, Kerala",63.47,0.486,7.63,1840.7,Lateritic Clay,Sedimentary Shale,0
+"Idukki, Kerala",190.32,0.611,12.32,464.9,Glacial Moraine,Granitic Gneiss,0
+"Kochi, Kerala",42.76,0.361,28.05,539.1,Hill Forest Loam,Fractured Schist,0
+"Mumbai, Maharashtra",23.02,0.261,35.8,1514.4,Sandy Micaceous Loam,Weathered Basalt,0
+"Pune, Maharashtra",61.31,0.433,19.77,181.4,Alluvial Silt,Sedimentary Shale,0
+"Bengaluru, Karnataka",71.56,0.509,41.51,2085.2,Lateritic Clay,Granitic Gneiss,1
+"Kodagu (Coorg), Karnataka",271.52,0.734,18.52,702.5,Glacial Moraine,Fractured Schist,1
+"Joshimath, Uttarakhand",194.14,0.55,38.2,2143.9,Hill Forest Loam,Weathered Basalt,1
+"Dehradun, Uttarakhand",78.5,0.151,35.0,1550.5,Sandy Micaceous Loam,Sedimentary Shale,0
+"Shimla, Himachal Pradesh",113.37,0.66,8.4,1190.4,Alluvial Silt,Granitic Gneiss,0
+"Srinagar, Jammu & Kashmir",114.89,0.522,25.26,420.2,Lateritic Clay,Fractured Schist,0
+"Guwahati, Assam",187.73,0.553,34.14,1285.4,Glacial Moraine,Weathered Basalt,1
+"Darjeeling, West Bengal",88.86,0.542,31.33,945.0,Hill Forest Loam,Sedimentary Shale,0
+"Kolkata, West Bengal",139.29,0.608,4.46,2045.7,Sandy Micaceous Loam,Granitic Gneiss,0
+"Bhubaneswar, Odisha",85.57,0.375,33.77,2431.5,Alluvial Silt,Fractured Schist,0
+"Patna, Bihar",156.88,0.518,33.36,733.1,Lateritic Clay,Weathered Basalt,1
+"New Delhi, Delhi",101.82,0.333,27.51,449.2,Glacial Moraine,Sedimentary Shale,0
+"Hyderabad, Telangana",20.01,0.14,31.58,1018.9,Hill Forest Loam,Granitic Gneiss,0
+"Ahmedabad, Gujarat",15.95,0.341,19.68,625.1,Sandy Micaceous Loam,Fractured Schist,0
+"Gangtok, Sikkim",11.61,0.1,3.17,2465.6,Alluvial Silt,Weathered Basalt,0
+"Chennai, Tamil Nadu",94.82,0.471,25.43,715.1,Lateritic Clay,Sedimentary Shale,0
+"Coimbatore, Tamil Nadu",56.17,0.314,10.89,229.2,Glacial Moraine,Granitic Gneiss,0
+"Ooty (Nilgiris), Tamil Nadu",42.65,0.198,28.87,553.3,Hill Forest Loam,Fractured Schist,0
+"Cuddalore, Tamil Nadu",135.29,0.498,14.4,2085.8,Sandy Micaceous Loam,Weathered Basalt,0
+"Thanjavur, Tamil Nadu",64.66,0.379,8.48,2214.7,Alluvial Silt,Sedimentary Shale,0
+"Madurai, Tamil Nadu",77.56,0.587,10.09,2540.7,Lateritic Clay,Granitic Gneiss,0
+"Tiruchirappalli, Tamil Nadu",73.92,0.538,4.12,2360.0,Glacial Moraine,Fractured Schist,0
+"Kodaikanal, Tamil Nadu",213.05,0.747,10.1,96.7,Hill Forest Loam,Weathered Basalt,0
+"Vellore, Tamil Nadu",120.6,0.398,28.26,1622.7,Sandy Micaceous Loam,Sedimentary Shale,0
+"Tirunelveli, Tamil Nadu",83.69,0.374,41.34,2042.9,Alluvial Silt,Granitic Gneiss,0
+"Wayanad, Kerala",228.69,0.673,28.66,2103.5,Lateritic Clay,Fractured Schist,1
+"Idukki, Kerala",125.06,0.511,24.18,490.5,Glacial Moraine,Weathered Basalt,0
+"Kochi, Kerala",140.83,0.536,7.39,2367.0,Hill Forest Loam,Sedimentary Shale,0
+"Mumbai, Maharashtra",49.18,0.305,40.06,1135.5,Sandy Micaceous Loam,Granitic Gneiss,0
+"Pune, Maharashtra",227.95,0.863,40.58,385.4,Alluvial Silt,Fractured Schist,1
+"Bengaluru, Karnataka",151.82,0.555,13.31,2188.3,Lateritic Clay,Weathered Basalt,0
+"Kodagu (Coorg), Karnataka",83.09,0.473,18.73,1092.7,Glacial Moraine,Sedimentary Shale,0
+"Joshimath, Uttarakhand",74.46,0.439,28.69,96.1,Hill Forest Loam,Granitic Gneiss,0
+"Dehradun, Uttarakhand",206.45,0.61,15.74,2034.0,Sandy Micaceous Loam,Fractured Schist,1
+"Shimla, Himachal Pradesh",63.63,0.368,26.56,2208.4,Alluvial Silt,Weathered Basalt,0
+"Srinagar, Jammu & Kashmir",58.57,0.274,34.92,895.7,Lateritic Clay,Sedimentary Shale,0
+"Guwahati, Assam",115.46,0.46,35.73,718.0,Glacial Moraine,Granitic Gneiss,1
+"Darjeeling, West Bengal",83.69,0.379,11.26,1109.2,Hill Forest Loam,Fractured Schist,0
+"Kolkata, West Bengal",14.26,0.352,11.46,2129.7,Sandy Micaceous Loam,Weathered Basalt,0
+"Bhubaneswar, Odisha",21.74,0.268,19.6,1247.9,Alluvial Silt,Sedimentary Shale,0
+"Patna, Bihar",140.96,0.535,30.63,2443.9,Lateritic Clay,Granitic Gneiss,1
+"New Delhi, Delhi",169.71,0.505,3.0,192.8,Glacial Moraine,Fractured Schist,0
+"Hyderabad, Telangana",74.35,0.438,31.7,857.3,Hill Forest Loam,Weathered Basalt,0
+"Ahmedabad, Gujarat",126.88,0.513,6.1,2021.1,Sandy Micaceous Loam,Sedimentary Shale,0
+"Gangtok, Sikkim",88.38,0.429,31.55,1952.7,Alluvial Silt,Granitic Gneiss,0
+"Chennai, Tamil Nadu",26.16,0.35,14.5,394.5,Lateritic Clay,Fractured Schist,0
+"Coimbatore, Tamil Nadu",168.94,0.519,10.4,2213.7,Glacial Moraine,Weathered Basalt,0
+"Ooty (Nilgiris), Tamil Nadu",69.66,0.333,33.66,490.8,Hill Forest Loam,Sedimentary Shale,0
+"Cuddalore, Tamil Nadu",122.92,0.374,4.58,66.4,Sandy Micaceous Loam,Granitic Gneiss,0
+"Thanjavur, Tamil Nadu",96.41,0.492,16.54,1345.0,Alluvial Silt,Fractured Schist,0
+"Madurai, Tamil Nadu",20.43,0.212,29.16,336.6,Lateritic Clay,Weathered Basalt,0
+"Tiruchirappalli, Tamil Nadu",58.88,0.317,34.18,2156.1,Glacial Moraine,Sedimentary Shale,0
+"Kodaikanal, Tamil Nadu",74.24,0.426,13.8,476.0,Hill Forest Loam,Granitic Gneiss,0
+"Vellore, Tamil Nadu",78.54,0.359,39.18,1020.6,Sandy Micaceous Loam,Fractured Schist,0
+"Tirunelveli, Tamil Nadu",46.76,0.225,13.92,1412.6,Alluvial Silt,Weathered Basalt,0
+"Wayanad, Kerala",119.19,0.676,11.77,711.3,Lateritic Clay,Sedimentary Shale,0
+"Idukki, Kerala",10.28,0.199,39.96,870.8,Glacial Moraine,Granitic Gneiss,0
+"Kochi, Kerala",35.33,0.467,27.49,1901.5,Hill Forest Loam,Fractured Schist,0
+"Mumbai, Maharashtra",93.72,0.589,15.47,1376.1,Sandy Micaceous Loam,Weathered Basalt,0
+"Pune, Maharashtra",103.64,0.471,19.0,697.0,Alluvial Silt,Sedimentary Shale,0
+"Bengaluru, Karnataka",15.22,0.186,38.71,2594.6,Lateritic Clay,Granitic Gneiss,0
+"Kodagu (Coorg), Karnataka",46.36,0.371,9.79,1700.9,Glacial Moraine,Fractured Schist,0
+"Joshimath, Uttarakhand",95.77,0.525,37.87,2485.1,Hill Forest Loam,Weathered Basalt,0
+"Dehradun, Uttarakhand",278.37,0.904,6.99,2463.9,Sandy Micaceous Loam,Sedimentary Shale,1
+"Shimla, Himachal Pradesh",83.46,0.462,28.9,1857.4,Alluvial Silt,Granitic Gneiss,0
+"Srinagar, Jammu & Kashmir",107.36,0.515,38.11,689.8,Lateritic Clay,Fractured Schist,1
+"Guwahati, Assam",35.96,0.214,8.4,1372.7,Glacial Moraine,Weathered Basalt,0
+"Darjeeling, West Bengal",144.53,0.645,3.32,1753.0,Hill Forest Loam,Sedimentary Shale,0
+"Kolkata, West Bengal",135.89,0.503,16.83,427.0,Sandy Micaceous Loam,Granitic Gneiss,0
+"Bhubaneswar, Odisha",60.8,0.292,39.03,87.1,Alluvial Silt,Fractured Schist,0
+"Patna, Bihar",37.76,0.262,41.89,726.4,Lateritic Clay,Weathered Basalt,0
+"New Delhi, Delhi",171.05,0.653,38.49,1586.4,Glacial Moraine,Sedimentary Shale,1
+"Hyderabad, Telangana",148.9,0.716,35.36,1084.2,Hill Forest Loam,Granitic Gneiss,1
+"Ahmedabad, Gujarat",102.0,0.393,12.12,1489.3,Sandy Micaceous Loam,Fractured Schist,0
+"Gangtok, Sikkim",82.56,0.392,39.4,1248.9,Alluvial Silt,Weathered Basalt,0
+"Chennai, Tamil Nadu",68.41,0.576,16.23,1856.7,Lateritic Clay,Sedimentary Shale,0
+"Coimbatore, Tamil Nadu",72.93,0.406,12.87,1068.4,Glacial Moraine,Granitic Gneiss,0
+"Ooty (Nilgiris), Tamil Nadu",124.87,0.438,37.0,2489.1,Hill Forest Loam,Fractured Schist,1
+"Cuddalore, Tamil Nadu",128.31,0.447,17.86,1390.4,Sandy Micaceous Loam,Weathered Basalt,0
+"Thanjavur, Tamil Nadu",148.45,0.505,22.15,887.3,Alluvial Silt,Sedimentary Shale,0
+"Madurai, Tamil Nadu",69.5,0.441,19.67,231.2,Lateritic Clay,Granitic Gneiss,0
+"Tiruchirappalli, Tamil Nadu",122.45,0.595,8.09,891.1,Glacial Moraine,Fractured Schist,0
+"Kodaikanal, Tamil Nadu",317.32,0.849,23.95,442.7,Hill Forest Loam,Weathered Basalt,1
+"Vellore, Tamil Nadu",183.69,0.652,33.76,602.7,Sandy Micaceous Loam,Sedimentary Shale,1
+"Tirunelveli, Tamil Nadu",39.05,0.348,17.56,1879.0,Alluvial Silt,Granitic Gneiss,0
+"Wayanad, Kerala",106.88,0.475,13.86,1180.8,Lateritic Clay,Fractured Schist,0
+"Idukki, Kerala",128.32,0.466,7.73,188.9,Glacial Moraine,Weathered Basalt,0
+"Kochi, Kerala",90.83,0.35,12.27,313.8,Hill Forest Loam,Sedimentary Shale,0
+"Mumbai, Maharashtra",105.82,0.57,38.32,1766.8,Sandy Micaceous Loam,Granitic Gneiss,0
+"Pune, Maharashtra",64.23,0.353,19.91,941.9,Alluvial Silt,Fractured Schist,0
+"Bengaluru, Karnataka",104.43,0.491,14.5,2315.3,Lateritic Clay,Weathered Basalt,0
+"Kodagu (Coorg), Karnataka",10.57,0.114,22.93,2440.7,Glacial Moraine,Sedimentary Shale,0
+"Joshimath, Uttarakhand",60.49,0.499,37.19,406.0,Hill Forest Loam,Granitic Gneiss,0
+"Dehradun, Uttarakhand",81.43,0.512,7.94,283.6,Sandy Micaceous Loam,Fractured Schist,0
+"Shimla, Himachal Pradesh",55.07,0.312,37.33,560.5,Alluvial Silt,Weathered Basalt,0
+"Srinagar, Jammu & Kashmir",9.2,0.258,22.68,2258.8,Lateritic Clay,Sedimentary Shale,0
+"Guwahati, Assam",82.48,0.343,25.44,214.7,Glacial Moraine,Granitic Gneiss,0
+"Darjeeling, West Bengal",22.66,0.317,31.23,2156.1,Hill Forest Loam,Fractured Schist,0
+"Kolkata, West Bengal",22.6,0.277,19.84,794.5,Sandy Micaceous Loam,Weathered Basalt,0
+"Bhubaneswar, Odisha",74.48,0.243,35.2,2230.2,Alluvial Silt,Sedimentary Shale,0
+"Patna, Bihar",71.08,0.465,12.5,977.1,Lateritic Clay,Granitic Gneiss,0
+"New Delhi, Delhi",75.87,0.275,20.0,1960.7,Glacial Moraine,Fractured Schist,0
+"Hyderabad, Telangana",66.79,0.378,13.68,212.9,Hill Forest Loam,Weathered Basalt,0
+"Ahmedabad, Gujarat",153.06,0.689,10.63,1759.7,Sandy Micaceous Loam,Sedimentary Shale,0
+"Gangtok, Sikkim",132.27,0.654,35.96,359.3,Alluvial Silt,Granitic Gneiss,0
+"Chennai, Tamil Nadu",250.77,0.753,32.06,955.6,Lateritic Clay,Fractured Schist,1
+"Coimbatore, Tamil Nadu",155.38,0.617,28.64,88.2,Glacial Moraine,Weathered Basalt,1
+"Ooty (Nilgiris), Tamil Nadu",35.03,0.268,9.36,1045.1,Hill Forest Loam,Sedimentary Shale,0
+"Cuddalore, Tamil Nadu",144.04,0.496,7.23,2184.3,Sandy Micaceous Loam,Granitic Gneiss,0
+"Thanjavur, Tamil Nadu",5.0,0.286,41.5,949.4,Alluvial Silt,Fractured Schist,0
+"Madurai, Tamil Nadu",380.0,0.96,30.4,1690.7,Lateritic Clay,Weathered Basalt,1
+"Tiruchirappalli, Tamil Nadu",63.75,0.283,34.8,368.0,Glacial Moraine,Sedimentary Shale,0
+"Kodaikanal, Tamil Nadu",218.26,0.71,23.25,72.5,Hill Forest Loam,Granitic Gneiss,1
+"Vellore, Tamil Nadu",10.82,0.454,40.88,1638.7,Sandy Micaceous Loam,Fractured Schist,0
+"Tirunelveli, Tamil Nadu",72.1,0.382,25.99,451.8,Alluvial Silt,Weathered Basalt,0
+"Wayanad, Kerala",95.62,0.336,35.86,1815.5,Lateritic Clay,Sedimentary Shale,1
+"Idukki, Kerala",245.23,0.849,11.42,1475.2,Glacial Moraine,Granitic Gneiss,1
+"Kochi, Kerala",83.96,0.508,27.45,60.0,Hill Forest Loam,Fractured Schist,0
+"Mumbai, Maharashtra",95.91,0.425,23.59,1324.9,Sandy Micaceous Loam,Weathered Basalt,0
+"Pune, Maharashtra",43.74,0.37,4.31,2255.7,Alluvial Silt,Sedimentary Shale,0
+"Bengaluru, Karnataka",51.66,0.272,10.03,1479.1,Lateritic Clay,Granitic Gneiss,0
+"Kodagu (Coorg), Karnataka",113.94,0.525,39.31,2095.2,Glacial Moraine,Fractured Schist,1
+"Joshimath, Uttarakhand",265.52,0.887,41.65,430.4,Hill Forest Loam,Weathered Basalt,1
+"Dehradun, Uttarakhand",43.19,0.405,13.44,84.6,Sandy Micaceous Loam,Sedimentary Shale,0
+"Shimla, Himachal Pradesh",76.97,0.418,6.71,1374.0,Alluvial Silt,Granitic Gneiss,0
+"Srinagar, Jammu & Kashmir",73.08,0.454,21.93,85.0,Lateritic Clay,Fractured Schist,0
+"Guwahati, Assam",131.02,0.578,22.16,2545.2,Glacial Moraine,Weathered Basalt,1
+"Darjeeling, West Bengal",68.89,0.443,23.61,1651.1,Hill Forest Loam,Sedimentary Shale,0
+"Kolkata, West Bengal",122.83,0.574,39.18,1134.1,Sandy Micaceous Loam,Granitic Gneiss,1
+"Bhubaneswar, Odisha",103.99,0.56,31.09,1368.5,Alluvial Silt,Fractured Schist,0
+"Patna, Bihar",20.75,0.126,12.79,1638.2,Lateritic Clay,Weathered Basalt,0
+"New Delhi, Delhi",149.68,0.487,35.23,670.3,Glacial Moraine,Sedimentary Shale,1
+"Hyderabad, Telangana",127.84,0.368,30.96,2187.9,Hill Forest Loam,Granitic Gneiss,0
+"Ahmedabad, Gujarat",77.39,0.448,37.24,902.6,Sandy Micaceous Loam,Fractured Schist,0
+"Gangtok, Sikkim",51.81,0.423,7.51,163.5,Alluvial Silt,Weathered Basalt,0
+"Chennai, Tamil Nadu",142.78,0.531,40.9,821.2,Lateritic Clay,Sedimentary Shale,1
+"Coimbatore, Tamil Nadu",138.03,0.398,40.07,1488.1,Glacial Moraine,Granitic Gneiss,1
+"Ooty (Nilgiris), Tamil Nadu",133.35,0.423,41.51,242.4,Hill Forest Loam,Fractured Schist,0
+"Cuddalore, Tamil Nadu",50.31,0.402,36.26,1205.2,Sandy Micaceous Loam,Weathered Basalt,0
+"Thanjavur, Tamil Nadu",72.23,0.513,32.31,2045.3,Alluvial Silt,Sedimentary Shale,0
+"Madurai, Tamil Nadu",145.49,0.486,3.7,345.1,Lateritic Clay,Granitic Gneiss,0
+"Tiruchirappalli, Tamil Nadu",93.56,0.413,32.84,106.8,Glacial Moraine,Fractured Schist,0
+"Kodaikanal, Tamil Nadu",53.21,0.501,28.15,1748.0,Hill Forest Loam,Weathered Basalt,0
+"Vellore, Tamil Nadu",74.0,0.438,10.48,1579.4,Sandy Micaceous Loam,Sedimentary Shale,0
+"Tirunelveli, Tamil Nadu",66.44,0.551,27.35,759.4,Alluvial Silt,Granitic Gneiss,0
+"Wayanad, Kerala",373.85,0.936,37.63,2191.3,Lateritic Clay,Fractured Schist,1
+"Idukki, Kerala",34.45,0.283,27.5,1951.7,Glacial Moraine,Weathered Basalt,0
+"Kochi, Kerala",274.42,0.797,28.47,1880.9,Hill Forest Loam,Sedimentary Shale,1
+"Mumbai, Maharashtra",113.92,0.557,15.01,2156.7,Sandy Micaceous Loam,Granitic Gneiss,0
+"Pune, Maharashtra",241.77,0.909,22.51,1935.3,Alluvial Silt,Fractured Schist,1
+"Bengaluru, Karnataka",75.51,0.347,25.38,2482.9,Lateritic Clay,Weathered Basalt,0
+"Kodagu (Coorg), Karnataka",134.36,0.531,14.07,1122.8,Glacial Moraine,Sedimentary Shale,0
+"Joshimath, Uttarakhand",117.17,0.467,32.45,2570.4,Hill Forest Loam,Granitic Gneiss,0
+"Dehradun, Uttarakhand",191.35,0.636,8.38,1587.8,Sandy Micaceous Loam,Fractured Schist,0
+"Shimla, Himachal Pradesh",35.79,0.208,23.15,1195.2,Alluvial Silt,Weathered Basalt,0
+"Srinagar, Jammu & Kashmir",39.56,0.301,26.96,1488.7,Lateritic Clay,Sedimentary Shale,0
+"Guwahati, Assam",28.91,0.259,35.44,901.9,Glacial Moraine,Granitic Gneiss,0
+"Darjeeling, West Bengal",42.1,0.286,18.29,1980.3,Hill Forest Loam,Fractured Schist,0
+"Kolkata, West Bengal",121.94,0.502,22.39,1189.1,Sandy Micaceous Loam,Weathered Basalt,0
+"Bhubaneswar, Odisha",148.29,0.558,29.02,873.4,Alluvial Silt,Sedimentary Shale,0
+"Patna, Bihar",42.2,0.323,13.47,1401.2,Lateritic Clay,Granitic Gneiss,0
+"New Delhi, Delhi",13.34,0.178,21.72,1687.5,Glacial Moraine,Fractured Schist,0
+"Hyderabad, Telangana",165.88,0.617,20.09,247.8,Hill Forest Loam,Weathered Basalt,0
+"Ahmedabad, Gujarat",117.3,0.544,32.95,2260.5,Sandy Micaceous Loam,Sedimentary Shale,0
+"Gangtok, Sikkim",41.55,0.219,9.47,53.4,Alluvial Silt,Granitic Gneiss,0
+"Chennai, Tamil Nadu",73.82,0.285,5.95,683.1,Lateritic Clay,Fractured Schist,0
+"Coimbatore, Tamil Nadu",52.12,0.431,14.12,1716.3,Glacial Moraine,Weathered Basalt,0
+"Ooty (Nilgiris), Tamil Nadu",20.4,0.252,37.58,411.7,Hill Forest Loam,Sedimentary Shale,0
+"Cuddalore, Tamil Nadu",347.29,0.96,16.8,2462.2,Sandy Micaceous Loam,Granitic Gneiss,1
+"Thanjavur, Tamil Nadu",118.44,0.344,34.52,634.1,Alluvial Silt,Fractured Schist,0
+"Madurai, Tamil Nadu",70.38,0.292,29.96,1533.8,Lateritic Clay,Weathered Basalt,0
+"Tiruchirappalli, Tamil Nadu",61.31,0.381,29.49,2374.2,Glacial Moraine,Sedimentary Shale,0
+"Kodaikanal, Tamil Nadu",176.42,0.49,9.65,96.9,Hill Forest Loam,Granitic Gneiss,0
+"Vellore, Tamil Nadu",160.76,0.435,37.91,594.0,Sandy Micaceous Loam,Fractured Schist,1
+"Tirunelveli, Tamil Nadu",32.86,0.385,5.18,639.5,Alluvial Silt,Weathered Basalt,0
+"Wayanad, Kerala",7.97,0.309,34.33,957.7,Lateritic Clay,Sedimentary Shale,0
+"Idukki, Kerala",13.51,0.278,23.02,2417.9,Glacial Moraine,Granitic Gneiss,0
+"Kochi, Kerala",80.76,0.369,29.29,1157.1,Hill Forest Loam,Fractured Schist,0
+"Mumbai, Maharashtra",98.78,0.565,30.88,1895.1,Sandy Micaceous Loam,Weathered Basalt,0
+"Pune, Maharashtra",39.68,0.307,37.55,138.4,Alluvial Silt,Sedimentary Shale,0
+"Bengaluru, Karnataka",88.83,0.459,36.77,341.7,Lateritic Clay,Granitic Gneiss,0
+"Kodagu (Coorg), Karnataka",102.09,0.563,26.93,1634.7,Glacial Moraine,Fractured Schist,0
+"Joshimath, Uttarakhand",266.61,0.83,23.88,1439.8,Hill Forest Loam,Weathered Basalt,1
+"Dehradun, Uttarakhand",117.49,0.58,3.15,1092.7,Sandy Micaceous Loam,Sedimentary Shale,0
+"Shimla, Himachal Pradesh",30.68,0.307,33.34,282.9,Alluvial Silt,Granitic Gneiss,0
+"Srinagar, Jammu & Kashmir",175.52,0.757,39.15,2363.7,Lateritic Clay,Fractured Schist,1
+"Guwahati, Assam",166.26,0.624,5.53,693.7,Glacial Moraine,Weathered Basalt,0
+"Darjeeling, West Bengal",35.25,0.289,29.41,520.1,Hill Forest Loam,Sedimentary Shale,0
+"Kolkata, West Bengal",32.3,0.121,9.65,462.1,Sandy Micaceous Loam,Granitic Gneiss,0
+"Bhubaneswar, Odisha",37.15,0.297,24.13,1119.8,Alluvial Silt,Fractured Schist,0
+"Patna, Bihar",68.52,0.31,32.52,2068.4,Lateritic Clay,Weathered Basalt,0
+"New Delhi, Delhi",34.21,0.362,33.67,353.6,Glacial Moraine,Sedimentary Shale,0
+"Hyderabad, Telangana",48.72,0.334,6.26,1643.6,Hill Forest Loam,Granitic Gneiss,0
+"Ahmedabad, Gujarat",58.66,0.465,25.06,1290.0,Sandy Micaceous Loam,Fractured Schist,0
+"Gangtok, Sikkim",16.73,0.163,20.52,1232.8,Alluvial Silt,Weathered Basalt,0
+"Chennai, Tamil Nadu",105.75,0.435,10.2,1017.8,Lateritic Clay,Sedimentary Shale,0
+"Coimbatore, Tamil Nadu",94.87,0.527,38.14,2247.2,Glacial Moraine,Granitic Gneiss,1
+"Ooty (Nilgiris), Tamil Nadu",183.36,0.71,36.51,84.8,Hill Forest Loam,Fractured Schist,1
+"Cuddalore, Tamil Nadu",216.49,0.7,21.62,601.5,Sandy Micaceous Loam,Weathered Basalt,1
+"Thanjavur, Tamil Nadu",95.5,0.291,28.34,607.7,Alluvial Silt,Sedimentary Shale,0
+"Madurai, Tamil Nadu",8.32,0.353,39.27,1731.1,Lateritic Clay,Granitic Gneiss,0
+"Tiruchirappalli, Tamil Nadu",130.91,0.585,35.48,586.4,Glacial Moraine,Fractured Schist,1
+"Kodaikanal, Tamil Nadu",67.42,0.342,29.56,1288.8,Hill Forest Loam,Weathered Basalt,0
+"Vellore, Tamil Nadu",157.66,0.565,34.25,2202.9,Sandy Micaceous Loam,Sedimentary Shale,1
+"Tirunelveli, Tamil Nadu",6.17,0.357,15.26,2073.4,Alluvial Silt,Granitic Gneiss,0
+"Wayanad, Kerala",207.17,0.692,36.59,190.8,Lateritic Clay,Fractured Schist,1
+"Idukki, Kerala",91.62,0.323,11.28,608.3,Glacial Moraine,Weathered Basalt,0
+"Kochi, Kerala",188.21,0.6,27.06,2462.5,Hill Forest Loam,Sedimentary Shale,1
+"Mumbai, Maharashtra",46.09,0.355,24.98,1481.7,Sandy Micaceous Loam,Granitic Gneiss,0
+"Pune, Maharashtra",154.77,0.52,32.47,135.8,Alluvial Silt,Fractured Schist,0
+"Bengaluru, Karnataka",18.69,0.416,9.81,229.9,Lateritic Clay,Weathered Basalt,0
+"Kodagu (Coorg), Karnataka",82.73,0.426,25.85,2596.6,Glacial Moraine,Sedimentary Shale,0
+"Joshimath, Uttarakhand",290.87,0.889,19.11,1414.3,Hill Forest Loam,Granitic Gneiss,1
+"Dehradun, Uttarakhand",103.64,0.406,7.42,562.4,Sandy Micaceous Loam,Fractured Schist,0
+"Shimla, Himachal Pradesh",54.08,0.383,38.66,992.8,Alluvial Silt,Weathered Basalt,0
+"Srinagar, Jammu & Kashmir",67.31,0.42,37.09,304.7,Lateritic Clay,Sedimentary Shale,0
+"Guwahati, Assam",176.43,0.689,32.22,1808.2,Glacial Moraine,Granitic Gneiss,1
+"Darjeeling, West Bengal",48.06,0.43,30.83,693.9,Hill Forest Loam,Fractured Schist,0
+"Kolkata, West Bengal",218.04,0.73,24.8,994.2,Sandy Micaceous Loam,Weathered Basalt,1
+"Bhubaneswar, Odisha",175.62,0.693,18.04,1013.6,Alluvial Silt,Sedimentary Shale,0
+"Patna, Bihar",172.46,0.51,35.96,2088.5,Lateritic Clay,Granitic Gneiss,1
+"New Delhi, Delhi",169.94,0.493,13.4,2336.6,Glacial Moraine,Fractured Schist,1
+"Hyderabad, Telangana",98.01,0.455,8.43,2047.0,Hill Forest Loam,Weathered Basalt,0
+"Ahmedabad, Gujarat",129.59,0.45,15.39,93.6,Sandy Micaceous Loam,Sedimentary Shale,0
+"Gangtok, Sikkim",41.69,0.19,8.24,1999.7,Alluvial Silt,Granitic Gneiss,0

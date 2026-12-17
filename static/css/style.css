@@ -1,0 +1,389 @@
+/* CLIMATO.AI Design System - Dark Navy, Charcoal, Cyan & Electric Blue Glassmorphism */
+:root {
+    --bg-primary: #060b16;
+    --bg-secondary: #0b1324;
+    --bg-charcoal: #111827;
+    --card-bg: rgba(15, 23, 42, 0.76);
+    --card-border: rgba(56, 189, 248, 0.20);
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --accent-cyan: #22d3ee;
+    --accent-blue: #3b82f6;
+    --accent-electric: #0ea5e9;
+    --risk-safe: #10b981;
+    --risk-moderate: #eab308;
+    --risk-high: #f97316;
+    --risk-critical: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.chatbot-toggle {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1050;
+    width: 56px;
+    height: 56px;
+    border: 1px solid rgba(34, 211, 238, 0.55);
+    border-radius: 50%;
+    color: white;
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    box-shadow: 0 12px 35px rgba(14, 165, 233, 0.35);
+    font-size: 1.25rem;
+}
+
+.chatbot-panel {
+    position: fixed;
+    right: 24px;
+    bottom: 92px;
+    z-index: 1050;
+    width: min(380px, calc(100vw - 32px));
+    height: min(560px, calc(100vh - 140px));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 18px;
+    background: rgba(6, 11, 22, 0.97);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+    pointer-events: none;
+    transition: 180ms ease;
+}
+
+.chatbot-panel.open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.chatbot-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+}
+
+.chatbot-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+}
+
+.chatbot-message {
+    max-width: 88%;
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    white-space: pre-wrap;
+    line-height: 1.45;
+    font-size: 0.9rem;
+}
+
+.chatbot-message.user {
+    margin-left: auto;
+    background: #2563eb;
+    color: white;
+}
+
+.chatbot-message.assistant {
+    background: rgba(30, 41, 59, 0.95);
+    border: 1px solid rgba(56, 189, 248, 0.12);
+    color: #e2e8f0;
+}
+
+.chatbot-message.loading {
+    color: #94a3b8;
+}
+
+.chatbot-form {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid rgba(56, 189, 248, 0.16);
+}
+
+.chatbot-form input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.95);
+    color: white;
+    padding: 10px 12px;
+}
+
+.chatbot-form button {
+    width: 42px;
+    border: 0;
+    border-radius: 10px;
+    background: #0ea5e9;
+    color: white;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.14) 0%, transparent 40%),
+                linear-gradient(160deg, var(--bg-primary) 0%, var(--bg-secondary) 55%, #070d19 100%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* Subtle animated atmospheric radar grid & weather background */
+.weather-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.weather-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+.rain-streaks {
+    position: absolute;
+    inset: -20%;
+    background-image:
+        repeating-linear-gradient(108deg, transparent 0%, transparent 94%, rgba(34, 211, 238, 0.12) 95.5%, transparent 97%),
+        repeating-linear-gradient(104deg, transparent 0%, transparent 91%, rgba(59, 130, 246, 0.10) 93%, transparent 95%);
+    background-size: 260px 380px, 190px 300px;
+    animation: climatoRain 1.1s linear infinite;
+    opacity: 0.65;
+}
+
+@keyframes climatoRain {
+    0% { transform: translate3d(0, -10%, 0); }
+    100% { transform: translate3d(-40px, 12%, 0); }
+}
+
+.page-wrapper {
+    position: relative;
+    z-index: 2;
+}
+
+/* Navbar */
+.climato-nav {
+    background: rgba(6, 11, 22, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+.brand-wordmark {
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    background: linear-gradient(90deg, #e0f2fe 0%, #22d3ee 55%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #6ee7b7;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    animation: pulseRing 2s infinite;
+}
+
+@keyframes pulseRing {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(2, 6, 23, 0.55);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-card:hover {
+    border-color: rgba(34, 211, 238, 0.38);
+}
+
+.kpi-card {
+    padding: 1.15rem 1.25rem;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    height: 100%;
+}
+
+.kpi-label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.kpi-value {
+    font-size: 1.65rem;
+    font-weight: 800;
+    margin-top: 0.25rem;
+    color: #f8fafc;
+}
+
+/* Buttons */
+.btn-climato {
+    background: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
+    border: none;
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 0.58rem 1.25rem;
+    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.28);
+    transition: all 0.2s ease;
+}
+
+.btn-climato:hover {
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px rgba(34, 211, 238, 0.38);
+}
+
+.btn-climato-outline {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #bae6fd;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 0.55rem 1.2rem;
+}
+
+.btn-climato-outline:hover {
+    background: rgba(56, 189, 248, 0.15);
+    color: #ffffff;
+    border-color: #22d3ee;
+}
+
+/* Semantic Risk Badges */
+.badge-risk-safe, .badge-risk-low {
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    color: #6ee7b7;
+}
+.badge-risk-moderate {
+    background: rgba(234, 179, 8, 0.16);
+    border: 1px solid rgba(234, 179, 8, 0.45);
+    color: #fde047;
+}
+.badge-risk-high {
+    background: rgba(249, 115, 22, 0.18);
+    border: 1px solid rgba(249, 115, 22, 0.50);
+    color: #fdba74;
+}
+.badge-risk-critical {
+    background: rgba(239, 68, 68, 0.20);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    color: #fca5a5;
+}
+
+/* Form controls */
+.form-control, .form-select {
+    background-color: rgba(15, 23, 42, 0.88) !important;
+    border: 1px solid rgba(148, 163, 184, 0.28) !important;
+    color: #f1f5f9 !important;
+    border-radius: 10px !important;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #22d3ee !important;
+    box-shadow: 0 0 0 0.2rem rgba(34, 211, 238, 0.18) !important;
+}
+
+.form-control::placeholder {
+    color: #64748b !important;
+}
+
+/* Tables */
+.table-climato {
+    --bs-table-bg: transparent;
+    --bs-table-color: #e2e8f0;
+    --bs-table-border-color: rgba(148, 163, 184, 0.16);
+}
+.table-climato thead th {
+    background: rgba(14, 165, 233, 0.10);
+    color: #7dd3fc;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+/* Map Container */
+#climatoMap {
+    width: 100%;
+    height: 490px;
+    border-radius: 14px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    z-index: 1;
+}
+
+.nav-link-climato {
+    color: #cbd5e1 !important;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.48rem 0.8rem !important;
+    border-radius: 8px;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-link-climato:hover, .nav-link-climato.active {
+    background: rgba(34, 211, 238, 0.14);
+    color: #22d3ee !important;
+}
+
+.climato-footer {
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    background: rgba(6, 11, 22, 0.85);
+    color: #64748b;
+}
+
+@media (max-width: 768px) {
+    #climatoMap {
+        height: 360px;
+    }
+    .kpi-value {
+        font-size: 1.35rem;
+    }
+}

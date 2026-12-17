@@ -1,0 +1,311 @@
+{% extends "base.html" %}
+{% block title %}Dashboard & Geospatial Risk Map — CLIMATO.AI{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <!-- Top Summary Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-4 col-xl">
+            <div class="kpi-card">
+                <div class="kpi-label">Flood Risk Status</div>
+                <div class="kpi-value fs-4" id="kpiFloodStatus">{{ default_flood.risk_category }}</div>
+                <small class="text-secondary" id="kpiFloodProb">{{ default_flood.probability }}% likelihood</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-xl">
+            <div class="kpi-card">
+                <div class="kpi-label">Landslide Risk Status</div>
+                <div class="kpi-value fs-4" id="kpiLandslideStatus">{{ default_landslide.risk_category }}</div>
+                <small class="text-secondary" id="kpiLandslideProb">{{ default_landslide.probability }}% likelihood</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-xl">
+            <div class="kpi-card">
+                <div class="kpi-label">Current Temperature</div>
+                <div class="kpi-value fs-4 text-info" id="kpiTemp">{{ default_weather.temperature_c }} °C</div>
+                <small class="text-secondary" id="kpiCond">{{ default_weather.condition }}</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-xl">
+            <div class="kpi-card">
+                <div class="kpi-label">Rainfall</div>
+                <div class="kpi-value fs-4 text-primary" id="kpiRain">{{ default_weather.rainfall_mm }} mm</div>
+                <small class="text-secondary">{{ default_weather.source_mode }}</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-xl">
+            <div class="kpi-card">
+                <div class="kpi-label">Humidity</div>
+                <div class="kpi-value fs-4 text-light" id="kpiHumidity">{{ default_weather.humidity_pct }}%</div>
+                <small class="text-secondary">Relative moisture</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-xl">
+            <div class="kpi-card">
+                <div class="kpi-label">Wind Speed</div>
+                <div class="kpi-value fs-4 text-light" id="kpiWind">{{ default_weather.wind_speed_kmh }} km/h</div>
+                <small class="text-secondary">Surface velocity</small>
+            </div>
+        </div>
+        <div class="col-12 col-md-4 col-xl">
+            <div class="kpi-card border-warning border-opacity-25">
+                <div class="kpi-label">Active Alerts</div>
+                <div class="kpi-value fs-4 text-warning">{{ active_alerts_count }}</div>
+                <a href="{{ url_for('alerts_page') }}" class="small text-info text-decoration-none">View Alert Center →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="glass-card p-3 mb-4">
+        <div class="row g-2 align-items-center">
+            <div class="col-md-7">
+                <div class="input-group">
+                    <span class="input-group-text bg-dark border-secondary text-info"><i class="bi bi-search"></i></span>
+                    <input type="text" id="locationSearchInput" list="indiaCityList" class="form-control"
+                           placeholder="Search any monitored Indian city or region (e.g., Chennai, Wayanad, Mumbai, Ooty, Joshimath)..."
+                           value="{{ default_loc.name }}">
+                    <datalist id="indiaCityList">
+                        {% for loc in locations %}
+                        <option value="{{ loc.name }}">{{ loc.zone }}</option>
+                        {% endfor %}
+                    </datalist>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <select id="riskLayerFilter" class="form-select">
+                    <option value="all">All Risk Markers (Flood &amp; Landslide)</option>
+                    <option value="flood">Flood Risk Zones Only</option>
+                    <option value="landslide">Landslide Susceptible Slopes Only</option>
+                    <option value="safe">Safe Locations Only</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="button" id="inspectLocationBtn" class="btn btn-climato w-100">
+                    <i class="bi bi-crosshair me-1"></i>Inspect Risk
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Leaflet Map + Location Detail Panel -->
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="glass-card p-3 h-100">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <h5 class="text-white fw-bold mb-0"><i class="bi bi-globe-central-south-asia text-info me-2"></i>All-India Geospatial Risk Map</h5>
+                    <div class="d-flex flex-wrap gap-2 small">
+                        <span class="badge badge-risk-safe">Green: Safe</span>
+                        <span class="badge badge-risk-moderate">Yellow: Moderate</span>
+                        <span class="badge badge-risk-high">Orange: High</span>
+                        <span class="badge badge-risk-critical">Red: Critical</span>
+                    </div>
+                </div>
+                <div id="climatoMap"></div>
+                <small class="text-secondary d-block mt-2">
+                    Reference city coordinates across India with OpenStreetMap / CartoDB / Satellite layers. Click any marker to inspect telemetry &amp; hazard probabilities.
+                </small>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 mb-1">SELECTED LOCATION</span>
+                            <h4 class="text-white fw-bold mb-0" id="detailName">{{ default_loc.name }}</h4>
+                            <small class="text-secondary" id="detailZone">{{ default_loc.zone }} • {{ default_loc.elevation_m }} m elev</small>
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded-3 bg-black bg-opacity-25 border border-secondary border-opacity-25 my-3">
+                        <div class="row g-2 small">
+                            <div class="col-6 text-secondary">Latitude: <strong class="text-light" id="detailLat">{{ default_loc.lat }}</strong></div>
+                            <div class="col-6 text-secondary">Longitude: <strong class="text-light" id="detailLon">{{ default_loc.lon }}</strong></div>
+                            <div class="col-6 text-secondary">Terrain Slope: <strong class="text-light" id="detailSlope">{{ default_loc.slope_deg }}°</strong></div>
+                            <div class="col-6 text-secondary">Soil Type: <strong class="text-light" id="detailSoil">{{ default_loc.soil_type }}</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="text-light fw-semibold"><i class="bi bi-water text-info me-1"></i>Flood Risk</span>
+                            <span id="detailFloodText" class="fw-bold text-info">{{ default_flood.probability }}% ({{ default_flood.risk_category }})</span>
+                        </div>
+                        <div class="progress bg-dark" style="height: 10px;">
+                            <div id="detailFloodBar" class="progress-bar bg-info" style="width: {{ default_flood.probability }}%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="text-light fw-semibold"><i class="bi bi-triangle-half text-warning me-1"></i>Landslide Risk</span>
+                            <span id="detailLandslideText" class="fw-bold text-warning">{{ default_landslide.probability }}% ({{ default_landslide.risk_category }})</span>
+                        </div>
+                        <div class="progress bg-dark" style="height: 10px;">
+                            <div id="detailLandslideBar" class="progress-bar bg-warning" style="width: {{ default_landslide.probability }}%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded-3 border border-info border-opacity-25 bg-info bg-opacity-10 small mb-3">
+                        <div class="fw-bold text-info mb-1">Overall Risk Status: <span id="detailOverallStatus">{{ overall_status }}</span></div>
+                        <div class="text-secondary" id="detailWeatherNote">{{ default_weather.source_label }}</div>
+                        <div class="text-secondary mt-1" id="detailModelNote">{{ default_flood.model_source }}</div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <a id="btnGoFlood" href="{{ url_for('flood_prediction_page', location=default_loc.name) }}" class="btn btn-climato">
+                        <i class="bi bi-water me-1"></i>Run Flood Simulator
+                    </a>
+                    <a id="btnGoLandslide" href="{{ url_for('landslide_prediction_page', location=default_loc.name) }}" class="btn btn-climato-outline">
+                        <i class="bi bi-triangle-half me-1"></i>Run Landslide Simulator
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const ALL_LOCATIONS = {{ map_points_json|safe }};
+
+const darkLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 18
+});
+const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors', maxZoom: 18
+});
+const topoLayer = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenTopoMap', maxZoom: 17
+});
+const satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri', maxZoom: 18
+});
+
+const map = L.map('climatoMap', {
+    center: [21.1458, 79.0882],
+    zoom: 5,
+    layers: [darkLayer]
+});
+
+L.control.layers({
+    "Dark Radar (CartoDB)": darkLayer,
+    "Street Map (OSM)": osmLayer,
+    "Topographic (Slope)": topoLayer,
+    "Satellite Imagery": satLayer
+}).addTo(map);
+
+const markerLayerGroup = L.layerGroup().addTo(map);
+const colorMap = {
+    "Green": "#10b981",
+    "Yellow": "#eab308",
+    "Orange": "#f97316",
+    "Red": "#ef4444"
+};
+
+function renderMarkers(filterMode) {
+    markerLayerGroup.clearLayers();
+    ALL_LOCATIONS.forEach(pt => {
+        if (filterMode === "flood" && pt.dominant_type !== "Flood" && pt.flood_prob < 35) return;
+        if (filterMode === "landslide" && pt.dominant_type !== "Landslide" && pt.landslide_prob < 35) return;
+        if (filterMode === "safe" && pt.overall_color !== "Green") return;
+
+        const color = colorMap[pt.overall_color] || "#22d3ee";
+        const marker = L.circleMarker([pt.lat, pt.lon], {
+            radius: pt.overall_color === "Red" || pt.overall_color === "Orange" ? 10 : 7,
+            color: color,
+            fillColor: color,
+            fillOpacity: 0.78,
+            weight: 2
+        });
+
+        if (pt.overall_color === "Orange" || pt.overall_color === "Red") {
+            L.circle([pt.lat, pt.lon], {
+                radius: 42000,
+                color: color,
+                fillColor: color,
+                fillOpacity: 0.14,
+                weight: 1
+            }).addTo(markerLayerGroup);
+        }
+
+        marker.bindPopup(`
+            <div style="color:#0f172a; min-width:200px;">
+                <strong>${pt.name}</strong><br>
+                <small>${pt.zone}</small><hr style="margin:6px 0;">
+                <b>Flood Risk:</b> ${pt.flood_prob}% (${pt.flood_cat})<br>
+                <b>Landslide Risk:</b> ${pt.landslide_prob}% (${pt.landslide_cat})<br>
+                <b>Status:</b> ${pt.overall_cat}
+            </div>
+        `);
+        marker.on('click', () => inspectLocation(pt.name, pt.lat, pt.lon));
+        marker.addTo(markerLayerGroup);
+    });
+}
+
+async function inspectLocation(query, panLat = null, panLon = null) {
+    try {
+        const res = await fetch(`/api/location-intel?q=${encodeURIComponent(query)}`);
+        const data = await res.json();
+        if (!res.ok) return;
+
+        document.getElementById('detailName').textContent = data.location.name;
+        document.getElementById('detailZone').textContent = `${data.location.zone} • ${data.location.elevation_m} m elev`;
+        document.getElementById('detailLat').textContent = data.location.lat;
+        document.getElementById('detailLon').textContent = data.location.lon;
+        document.getElementById('detailSlope').textContent = `${data.location.slope_deg}°`;
+        document.getElementById('detailSoil').textContent = data.location.soil_type;
+
+        document.getElementById('kpiFloodStatus').textContent = data.flood.risk_category;
+        document.getElementById('kpiFloodProb').textContent = `${data.flood.probability}% likelihood`;
+        document.getElementById('kpiLandslideStatus').textContent = data.landslide.risk_category;
+        document.getElementById('kpiLandslideProb').textContent = `${data.landslide.probability}% likelihood`;
+
+        document.getElementById('kpiTemp').textContent = `${data.weather.temperature_c} °C`;
+        document.getElementById('kpiCond').textContent = data.weather.condition;
+        document.getElementById('kpiRain').textContent = `${data.weather.rainfall_mm} mm`;
+        document.getElementById('kpiHumidity').textContent = `${data.weather.humidity_pct}%`;
+        document.getElementById('kpiWind').textContent = `${data.weather.wind_speed_kmh} km/h`;
+
+        document.getElementById('detailFloodText').textContent = `${data.flood.probability}% (${data.flood.risk_category})`;
+        document.getElementById('detailFloodBar').style.width = `${data.flood.probability}%`;
+        document.getElementById('detailLandslideText').textContent = `${data.landslide.probability}% (${data.landslide.risk_category})`;
+        document.getElementById('detailLandslideBar').style.width = `${data.landslide.probability}%`;
+        document.getElementById('detailOverallStatus').textContent = data.overall_status;
+        document.getElementById('detailWeatherNote').textContent = data.weather.source_label;
+        document.getElementById('detailModelNote').textContent = data.flood.model_source;
+
+        document.getElementById('btnGoFlood').href = `/flood-prediction?location=${encodeURIComponent(data.location.name)}`;
+        document.getElementById('btnGoLandslide').href = `/landslide-prediction?location=${encodeURIComponent(data.location.name)}`;
+
+        map.setView([panLat || data.location.lat, panLon || data.location.lon], 8);
+    } catch (err) {
+        console.error(err);
+    }
+}
+
+document.getElementById('riskLayerFilter').addEventListener('change', (e) => renderMarkers(e.target.value));
+document.getElementById('inspectLocationBtn').addEventListener('click', () => {
+    const q = document.getElementById('locationSearchInput').value.trim();
+    if (q) inspectLocation(q);
+});
+document.getElementById('locationSearchInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        const q = e.target.value.trim();
+        if (q) inspectLocation(q);
+    }
+});
+
+renderMarkers('all');
+</script>
+{% endblock %}

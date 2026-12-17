@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% block title %}CLIMATO.AI — AI-Powered Flood Prediction & Landslide Risk Intelligence{% endblock %}
+
+{% block content %}
+<section id="home" class="py-5">
+    <div class="container py-lg-4">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="badge rounded-pill bg-info bg-opacity-10 text-info border border-info border-opacity-25 px-3 py-2 mb-3">
+                    <i class="bi bi-broadcast me-2"></i>CLIMATO.AI • MULTI-HAZARD CLIMATE INTELLIGENCE
+                </span>
+                <h1 class="display-5 fw-bold text-white lh-sm mb-3">
+                    AI-Powered <span class="text-info">Flood Prediction</span> &amp; <span class="text-primary">Landslide Risk</span> Intelligence
+                </h1>
+                <p class="lead text-secondary mb-4">
+                    Monitor environmental conditions, predict climate-related disasters, and receive intelligent early warnings through machine learning and real-time weather intelligence.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <a href="{{ url_for('dashboard') if session.get('user') else url_for('login') }}" class="btn btn-climato btn-lg">
+                        <i class="bi bi-compass me-2"></i>Explore Dashboard
+                    </a>
+                    <a href="{{ url_for('register') }}" class="btn btn-climato-outline btn-lg">
+                        <i class="bi bi-rocket-takeoff me-2"></i>Get Started
+                    </a>
+                </div>
+                <div class="d-flex flex-wrap gap-4 text-secondary small">
+                    <span><i class="bi bi-check-circle text-success me-1"></i>Random Forest ML Pipeline</span>
+                    <span><i class="bi bi-check-circle text-info me-1"></i>Leaflet Geospatial Risk Maps</span>
+                    <span><i class="bi bi-check-circle text-warning me-1"></i>Tiered Early Warnings</span>
+                </div>
+            </div>
+
+            <!-- Visual Illustrations for Flood & Landslide -->
+            <div class="col-lg-5">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="glass-card p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge badge-risk-high px-2 py-1">Hydrological Module</span>
+                                <i class="bi bi-water text-info fs-3"></i>
+                            </div>
+                            <!-- Custom SVG Flood Risk Visual -->
+                            <svg viewBox="0 0 360 110" class="w-100 mb-2" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="floodWave" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.7"/>
+                                        <stop offset="100%" stop-color="#2563EB" stop-opacity="0.85"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="0" y="0" width="360" height="110" rx="10" fill="#091326"/>
+                                <path d="M0 68 Q45 48 90 68 T180 68 T270 68 T360 68 V110 H0 Z" fill="url(#floodWave)"/>
+                                <path d="M0 82 Q45 66 90 82 T180 82 T270 82 T360 82 V110 H0 Z" fill="#38BDF8" fill-opacity="0.35"/>
+                                <line x1="25" y1="42" x2="335" y2="42" stroke="#F97316" stroke-dasharray="6 4" stroke-width="1.5"/>
+                                <text x="30" y="34" fill="#FDBA74" font-size="11" font-family="Inter, sans-serif">Warning Basin Stage Threshold</text>
+                            </svg>
+                            <h6 class="text-white fw-bold mb-1">Flood Inundation Intelligence</h6>
+                            <p class="text-secondary small mb-0">Evaluates precipitation accumulation, river stage, humidity, and soil moisture.</p>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="glass-card p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge badge-risk-moderate px-2 py-1">Geotechnical Module</span>
+                                <i class="bi bi-triangle-half text-warning fs-3"></i>
+                            </div>
+                            <!-- Custom SVG Landslide Slope Visual -->
+                            <svg viewBox="0 0 360 110" class="w-100 mb-2" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="0" y="0" width="360" height="110" rx="10" fill="#091326"/>
+                                <path d="M0 110 L0 32 L120 42 L235 88 L360 95 L360 110 Z" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5"/>
+                                <path d="M120 42 L180 78" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="4 3"/>
+                                <circle cx="152" cy="61" r="6" fill="#EF4444" fill-opacity="0.8"/>
+                                <text x="195" y="45" fill="#FDE047" font-size="11" font-family="Inter, sans-serif">Slope Stability Stress Vector</text>
+                            </svg>
+                            <h6 class="text-white fw-bold mb-1">Landslide Slope Dynamics</h6>
+                            <p class="text-secondary small mb-0">Models terrain slope angle, elevation, soil composition, and pore saturation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Platform Statistics -->
+        <div class="row g-3 mt-4">
+            <div class="col-6 col-lg-3">
+                <div class="kpi-card">
+                    <div class="kpi-label">Flood Prediction Accuracy</div>
+                    <div class="kpi-value text-info">{{ stats.flood_accuracy }}</div>
+                    <small class="text-secondary">{{ stats.flood_note }}</small>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="kpi-card">
+                    <div class="kpi-label">Landslide Prediction Accuracy</div>
+                    <div class="kpi-value text-primary">{{ stats.landslide_accuracy }}</div>
+                    <small class="text-secondary">{{ stats.landslide_note }}</small>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="kpi-card">
+                    <div class="kpi-label">Monitoring Locations</div>
+                    <div class="kpi-value text-success">{{ stats.locations_count }}</div>
+                    <small class="text-secondary">Indian cities &amp; terrain zones</small>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="kpi-card">
+                    <div class="kpi-label">Active Weather Alerts</div>
+                    <div class="kpi-value text-warning">{{ stats.alerts_count }}</div>
+                    <small class="text-secondary">Tracked in Alert Center (DB)</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="py-5 border-top border-secondary border-opacity-25">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="text-info text-uppercase small fw-bold letter-spacing-1">Core Capabilities</span>
+            <h2 class="text-white fw-bold mt-1">Engineered for Proactive Disaster Mitigation</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="glass-card p-4 h-100">
+                    <i class="bi bi-water text-info fs-2 mb-3 d-block"></i>
+                    <h5 class="text-white fw-bold">Flood Risk Engine</h5>
+                    <p class="text-secondary small mb-0">Dynamic Random Forest inference combining rainfall, river stage, humidity, and soil moisture.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="glass-card p-4 h-100">
+                    <i class="bi bi-geo-alt text-warning fs-2 mb-3 d-block"></i>
+                    <h5 class="text-white fw-bold">Landslide Susceptibility</h5>
+                    <p class="text-secondary small mb-0">Slope angle, elevation, soil classification, and rainfall saturation scoring for mountain regions.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="glass-card p-4 h-100">
+                    <i class="bi bi-map text-primary fs-2 mb-3 d-block"></i>
+                    <h5 class="text-white fw-bold">Interactive GIS Map</h5>
+                    <p class="text-secondary small mb-0">Leaflet geospatial map with risk-coded markers, warning zones, and city search across India.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="glass-card p-4 h-100">
+                    <i class="bi bi-bell text-danger fs-2 mb-3 d-block"></i>
+                    <h5 class="text-white fw-bold">Tiered Alert System</h5>
+                    <p class="text-secondary small mb-0">Green, Yellow, Orange, and Red operational notifications with clear safety recommendations.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Technology Stack Section -->
+<section id="technology" class="py-5 border-top border-secondary border-opacity-25">
+    <div class="container">
+        <div class="text-center mb-4">
+            <span class="text-info text-uppercase small fw-bold">Operational Pipeline</span>
+            <h2 class="text-white fw-bold mt-1">Three-Tier Predictive Architecture</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="glass-card p-4 h-100">
+                    <div class="text-info fw-bold fs-4 mb-2">01</div>
+                    <h5 class="text-white fw-bold">Telemetry &amp; Dataset Ingestion</h5>
+                    <p class="text-secondary small mb-0">Supports CSV/Excel dataset uploads in Admin Studio with automatic schema detection, missing-value inspection, and weather API hooks.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-card p-4 h-100">
+                    <div class="text-info fw-bold fs-4 mb-2">02</div>
+                    <h5 class="text-white fw-bold">Leak-Free ML Classification</h5>
+                    <p class="text-secondary small mb-0">Scikit-learn pipelines fit imputers and scalers strictly on training folds with Random Forest classification and confusion matrix scoring.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-card p-4 h-100">
+                    <div class="text-info fw-bold fs-4 mb-2">03</div>
+                    <h5 class="text-white fw-bold">Decision Intelligence UI</h5>
+                    <p class="text-secondary small mb-0">Flask REST APIs + SQLite persistence powering Chart.js performance analytics, Leaflet maps, and real-time alert logs.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About & Contact -->
+<section id="about" class="py-5 border-top border-secondary border-opacity-25">
+    <div class="container">
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-6">
+                <div class="glass-card p-4 h-100">
+                    <h4 class="text-white fw-bold mb-3"><i class="bi bi-info-circle text-info me-2"></i>About CLIMATO.AI</h4>
+                    <p class="text-secondary mb-2">
+                        <strong>CLIMATO.AI</strong> ("Predict Today. Protect Tomorrow.") is an integrated climate risk forecasting, flood prediction, and landslide assessment platform designed for researchers, municipal planners, and citizens.
+                    </p>
+                    <p class="text-secondary small mb-0">
+                        Transparent AI Policy: Demo predictions and sample baseline figures are explicitly tagged as simulated whenever custom models or live weather API keys are not yet configured.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-6" id="contact">
+                <div class="glass-card p-4 h-100">
+                    <h4 class="text-white fw-bold mb-3"><i class="bi bi-envelope text-info me-2"></i>Contact &amp; Support</h4>
+                    <p class="text-secondary small mb-3">Have dataset integration inquiries or weather telemetry configuration questions?</p>
+                    <ul class="list-unstyled text-secondary small mb-0 d-grid gap-2">
+                        <li><i class="bi bi-geo-alt text-info me-2"></i>Command Center: Chennai &amp; All-India Climate Monitoring Grid</li>
+                        <li><i class="bi bi-envelope-at text-info me-2"></i>Email: support@climato.ai</li>
+                        <li><i class="bi bi-shield-check text-info me-2"></i>Admin ML Studio: <a href="{{ url_for('admin_login') }}" class="text-info text-decoration-none">Authorized Admin Portal</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

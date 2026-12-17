@@ -1,138 +1,153 @@
-# AI-Driven Climate Risk Forecasting & Adaptive Decision Support System (Tamil Nadu MVP)
+# CLIMATO.AI — AI-Driven Climate Risk Forecasting, Flood Prediction & Landslide Risk Assessment
 
-An end-to-end climate risk forecasting, disaster risk assessment, and adaptive decision support system grounded in the research paper:
-> **"AI-Driven Climate Risk Forecasting, Disaster Risk Assessment, and Adaptive Decision Support System for India"**  
-> *Mohan Kumar M., Santhosh Kumar P., Sushmitha K., Tharani M., Vivasri S. (Department of AI & Data Science, KGiSL Institute of Technology, Tamil Nadu, India)*
+**Tagline:** *Predict Today. Protect Tomorrow.*
 
-The system links large-scale ocean-atmosphere teleconnections (**ENSO Oceanic Niño Index** and **HadISST Dipole Mode Index**) with local hydro-meteorological observations to forecast rainfall and temperature anomalies, evaluate multi-hazard risk (**Drought and Flood**), generate adaptive agronomic guidance (crops, sowing windows, irrigation schedules), and explain predictions using **TreeSHAP**.
+CLIMATO.AI is a full-stack web platform combining meteorological intelligence, geospatial mapping, SQLite telemetry persistence, and leak-free Scikit-learn Random Forest classification pipelines to assess **Flood Risk**, **Landslide Risk**, and **Heavy Rainfall Hazards** across Indian cities and terrain zones.
 
 ---
 
-## Project Structure
+## 1. Complete Project Structure
 
-```
+```text
 DISASTER/
+├── backend/
+│   ├── __init__.py
+│   ├── config.py              # Environment, paths & Flask configuration
+│   ├── db.py                  # SQLite schema (8 relational tables) & helpers
+│   ├── auth.py                # Password hashing, registration, login & RBAC guards
+│   ├── ml_engine.py           # Dynamic schema inspector, RF training & prediction engine
+│   ├── sample_datasets.py     # Verified Indian city coordinates & demo CSV generator
+│   ├── weather_service.py     # OpenWeatherMap integration & transparent demo mode
+│   └── routes.py              # Flask application factory, views & REST APIs
+│
+├── templates/
+│   ├── base.html              # Shared dark navy/cyan glassmorphic shell & navbar
+│   ├── landing.html           # Commercial landing page with animated weather hero
+│   ├── login.html             # User sign-in page
+│   ├── register.html          # Account registration page
+│   ├── admin_login.html       # Restricted Admin ML Studio login
+│   ├── admin_dashboard.html   # Dataset upload, preview, stats & ML training center
+│   ├── dashboard.html         # User dashboard & interactive Leaflet GIS risk map
+│   ├── flood_prediction.html  # Flood predictor with Chart.js probability gauge
+│   ├── landslide_prediction.html # Landslide predictor with slope & soil inputs
+│   ├── weather.html           # Weather intelligence & 5-day forecast center
+│   ├── analytics.html         # Chart.js model performance & prediction analytics
+│   ├── charts.html            # Historical IMD annual & monthly rainfall charts
+│   ├── alerts.html            # Green/Yellow/Orange/Red alert & notification center
+│   └── profile.html           # User profile settings & activity audit log
+│
+├── static/
+│   ├── css/style.css          # Dark navy/charcoal glassmorphism & animations
+│   └── images/climato_logo.svg # Original CLIMATO.AI vector emblem
+│
+├── database/                  # SQLite database (climato_ai.db created by init_db.py)
+├── uploads/                   # Admin-uploaded CSV/Excel training datasets
+├── trained_models/            # Serialized Random Forest pipelines (.joblib)
 ├── data/
-│   ├── raw/                 # Untouched input datasets
-│   │   ├── Sub_Division_IMD_2017.xlsx
-│   │   ├── POWER_Point_Daily.csv
-│   │   ├── El_nino_dataset.csv
-│   │   ├── dmi.had.long.nc
-│   │   └── AI_Climate_Disaster_Crop_Dataset_10000.csv
-│   └── processed/           # Aligned panel and split files
-│       ├── tn_monthly_features.csv
-│       ├── tn_imd_climatology.csv
-│       ├── tn_districts_metadata.json
-│       ├── train_features.csv
-│       ├── val_features.csv
-│       └── test_features.csv
+│   ├── raw/                   # Historical IMD & regional climate datasets
+│   └── climato_samples/       # Generated sample demo flood & landslide CSVs
+├── tests/
+│   └── test_climato.py        # End-to-end integration & branding verification tests
 │
-├── src/
-│   ├── __init__.py
-│   ├── ingest.py            # Phase 1: Ingestion & monthly harmonization
-│   ├── features.py          # Phase 2: Lag features & leakage-free normalization
-│   ├── train.py             # Phase 3: Baselines, RF, XGBoost & LSTM benchmark
-│   ├── risk.py              # Phase 4: Multi-hazard risk scoring (Eq. 8)
-│   ├── advisory.py          # Phase 4: Decoupled agronomic advisory engine
-│   └── explain.py           # Phase 5: SHAP attribution & local driver extraction
-│
-├── models/                  # Serialized trained model weights (.joblib, .pt)
-│   ├── scaler.joblib
-│   ├── rf_rain_model.joblib
-│   ├── xgb_rain_model.joblib
-│   ├── rf_temp_model.joblib
-│   ├── xgb_temp_model.joblib
-│   ├── rf_risk_classifier.joblib
-│   ├── xgb_risk_classifier.joblib
-│   └── lstm_rain_model.pt
-│
-├── app/
-│   ├── __init__.py
-│   └── streamlit_app.py     # Phase 6: Multi-stakeholder Streamlit dashboard
-│
-├── notebooks/               # Exploratory and diagnostic workspace
-├── reports/                 # Benchmark metrics & SHAP attribution figures
-│   ├── benchmark_metrics.csv
-│   ├── classification_metrics.json
-│   ├── shap_feature_importance.csv
-│   └── district_shap_cache.json
-│
-├── SPEC.md                  # Comprehensive technical specification
-├── README.md                # System documentation & execution instructions
-└── requirements.txt         # Pinned Python package dependencies
+├── init_db.py                 # Database bootstrap & secure admin setup script
+├── run.py                     # Flask application entrypoint
+├── .env.example               # Template for secrets & OpenWeatherMap API key
+├── requirements.txt           # Python dependencies
+└── README.md                  # Setup, ML workflow & operations documentation
 ```
+
+*(Existing Tamil Nadu Streamlit prototype modules in `src/` and `app/streamlit_app.py` remain preserved alongside CLIMATO.AI.)*
 
 ---
 
-## Current Status: All Phases Completed & Live
+## 2. Installation Instructions
 
-* [x] **Phase 0:** Technical specification (`SPEC.md`), architectural formulation, repository scaffolding.
-* [x] **Phase 1:** Data Ingestion & Harmonization (`src/ingest.py`) &mdash; 960 district-months (2018–2025) across 10 Tamil Nadu districts.
-* [x] **Phase 2:** Feature Engineering & Leakage-Free Splitting (`src/features.py`) &mdash; Lags 1–6, 30/60/90-day rolling sums, chronological train/val/test splits.
-* [x] **Phase 3:** Model Training & Benchmark Comparison (`src/train.py`) &mdash; Baselines (Climatology, Persistence), Random Forest, XGBoost, and PyTorch LSTM.
-* [x] **Phase 4:** Multi-Hazard Risk Scoring & Adaptive Agriculture Advisory (`src/risk.py`, `src/advisory.py`) &mdash; Equation (8) multi-criteria hazard scoring and TNAU agronomic rules.
-* [x] **Phase 5:** Explainability & SHAP Diagnostics (`src/explain.py`) &mdash; Global feature ranking and per-district local attribution cache.
-* [x] **Phase 6:** Interactive Streamlit Dashboard (`app/streamlit_app.py`) &mdash; Live on `http://localhost:8501`.
-
----
-
-## Evaluation Benchmark Results (Unseen Test Partition: 2024–2025)
-
-### 1. Continuous Monthly Anomaly Forecasting:
-| Model Family | Target Variable | Test RMSE | Test MAE | Test $R^2$ | Pearson $r$ |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **Climatology Baseline** | Rain Anomaly (mm) | **160.62** | **110.45** | **-0.0008** | 0.0000 |
-| **Persistence Baseline** | Rain Anomaly (mm) | 304.79 | 220.67 | -2.6038 | 0.0868 |
-| **Random Forest Regressor** | Rain Anomaly (mm) | 163.40 | 111.80 | -0.0357 | -0.0214 |
-| **XGBoost Regressor** | Rain Anomaly (mm) | 166.42 | 112.56 | -0.0744 | -0.0448 |
-| **LSTM Recurrent Network** | Rain Anomaly (mm) | 203.68 | 133.12 | -0.5312 | 0.0092 |
-| **Climatology Baseline** | Temp Anomaly (°C) | **0.72** | **0.58** | **-0.0102** | 0.0000 |
-| **Persistence Baseline** | Temp Anomaly (°C) | 1.68 | 1.42 | -4.4681 | 0.1609 |
-| **Random Forest Regressor** | Temp Anomaly (°C) | 0.73 | 0.59 | -0.0360 | 0.0223 |
-| **XGBoost Regressor** | Temp Anomaly (°C) | 0.74 | 0.59 | -0.0605 | 0.0208 |
-
-> **Honest Scientific Finding (Rule 7):** As extensively documented in tropical climate literature, predicting raw monthly precipitation anomaly amounts months in advance is challenging; the historical Climatology baseline edges out point regressors on RMSE. 
-
-### 2. Multi-Hazard Risk Classification (Discrete Operational Categories):
-| Classifier | Accuracy | Macro F1-Score | Macro Precision | Macro Recall |
-| :--- | :---: | :---: | :---: | :---: |
-| **Random Forest Classifier** | **73.33%** | **0.6483** | **0.6732** | **0.6391** |
-| **XGBoost Classifier** | **72.08%** | **0.6516** | **0.6594** | **0.6466** |
-
-> **Operational Insight:** When multi-source features (teleconnections + antecedent rain + soil parameters) are combined into categorical risk levels (*Low, Moderate, High, Severe*), ML achieves **over 73% accuracy** on unseen future years, proving its real-world disaster early-warning utility!
+1. **Create and activate a Python 3.11+ virtual environment:**
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   ```
+2. **Install required dependencies:**
+   ```powershell
+   pip install -r requirements.txt
+   ```
+3. **Configure environment variables:**
+   Copy `.env.example` to `.env` and set a strong `FLASK_SECRET_KEY` (and optional `OPENWEATHER_API_KEY`):
+   ```powershell
+   Copy-Item .env.example .env
+   ```
 
 ---
 
-## Instructions to Run Any Phase
+## 3. Commands to Run the Application
 
-### 1. Ingestion & Harmonization:
+1. **Initialize SQLite database and create the default Admin account:**
+   ```powershell
+   python init_db.py
+   ```
+   *(If `CLIMATO_ADMIN_PASSWORD` is not set in `.env`, `init_db.py` prints a secure one-time generated admin password once to the console. Or pass `--admin-password "<your-password>"`.)*
+
+2. **Start the CLIMATO.AI Flask web server:**
+   ```powershell
+   python run.py
+   ```
+
+3. **Open in browser:**
+   ```text
+   http://localhost:5000
+   ```
+
+---
+
+## 4. Admin Login Setup Instructions
+
+No production password is ever hardcoded in source code. To configure or reset your Admin credentials cleanly:
+
 ```powershell
-python src/ingest.py
+# Option A: Set via environment / .env before running init_db.py
+$env:CLIMATO_ADMIN_PASSWORD = "YourStrongAdminPassword!1"
+python init_db.py
+
+# Option B: Reset an existing admin password safely via CLI
+python init_db.py --reset-admin --admin-password "YourNewStrongPassword!1"
 ```
 
-### 2. Feature Engineering & Chronological Split:
-```powershell
-python src/features.py
-```
+Sign in at **`http://localhost:5000/admin/login`**.
 
-### 3. Model Training & Evaluation:
-```powershell
-python src/train.py
-```
+---
 
-### 4. Multi-Hazard Risk & Advisory Testing:
-```powershell
-python src/risk.py
-python src/advisory.py
-```
+## 5. Instructions for Uploading Datasets
 
-### 5. SHAP Interpretability Generation:
-```powershell
-python src/explain.py
-```
+1. Sign in to **Admin ML Studio** (`/admin`).
+2. Select either **Option 1: Flood Dataset** or **Option 2: Landslide Dataset**.
+3. Upload a `.csv`, `.xlsx`, or `.xls` file (e.g., `data/raw/Sub_Division_IMD_2017.xlsx` or custom hydrological/geotechnical records), **or** click **Load Sample Demo CSV** to inspect the included demonstration dataset.
+4. Review the automatic **Dataset Preview** table, detected column badges, per-column missing-value counts, and summary statistics (`mean`, `min`, `max`, `std`).
 
-### 6. Launch Streamlit Web Application:
+---
+
+## 6. Instructions for Training ML Models
+
+1. After uploading/loading a dataset in Admin Studio, click **Train Flood ML Model** or **Train Landslide ML Model**.
+2. The backend (`backend/ml_engine.py`) dynamically selects predictive features, splits data 80/20 into training and testing folds without data leakage, imputes missing values strictly from training statistics, and fits a `RandomForestClassifier`.
+3. Verify the real evaluation card: **Status (`Completed`)**, **Dataset Records**, **Accuracy**, **Precision**, **Recall**, **F1 Score**, and **2×2 Confusion Matrix**.
+4. Trained models are saved to `trained_models/<domain>_rf_model.joblib` and immediately used across the **Dashboard**, **Flood Prediction**, and **Landslide Prediction** pages.
+
+---
+
+## 7. Instructions for Configuring the Weather API
+
+1. Sign up for a free API key at [OpenWeatherMap](https://openweathermap.org/).
+2. Add your key to `.env` (never commit `.env` to Git):
+   ```env
+   OPENWEATHER_API_KEY=your_openweathermap_api_key_here
+   ```
+3. Restart `python run.py`. Weather requests are executed **strictly server-side** in `backend/weather_service.py` so the API key is never exposed in frontend code.
+4. When no API key is configured, CLIMATO.AI clearly runs in **Simulated Demo Mode** and labels all weather metrics and forecasts accordingly.
+
+---
+
+## 8. Running Automated Tests
+
 ```powershell
-streamlit run app/streamlit_app.py
+python -m unittest tests/test_climato.py -v
 ```
-Open your browser at **`http://localhost:8501`**.

@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% block title %}Weather Intelligence — CLIMATO.AI{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <div class="glass-card p-4 mb-4">
+        <div class="row align-items-center g-3">
+            <div class="col-lg-6">
+                <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 px-2 py-1 mb-2">
+                    <i class="bi bi-cloud-sun me-1"></i>METEOROLOGICAL TELEMETRY
+                </span>
+                <h3 class="text-white fw-bold mb-1">Weather Intelligence Center</h3>
+                <p class="text-secondary small mb-0">{{ weather.source_label }}</p>
+            </div>
+            <div class="col-lg-6">
+                <form method="GET" action="{{ url_for('weather_page') }}" class="d-flex gap-2">
+                    <select class="form-select" name="location">
+                        {% for loc in locations %}
+                        <option value="{{ loc.name }}" {% if loc.name == weather.location_name %}selected{% endif %}>{{ loc.name }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-climato text-nowrap"><i class="bi bi-arrow-clockwise me-1"></i>Fetch Weather</button>
+                </form>
+            </div>
+        </div>
+
+        {% if weather.is_simulated %}
+        <div class="alert alert-info bg-info bg-opacity-10 border-info border-opacity-25 text-info small mt-3 mb-0">
+            <i class="bi bi-info-circle me-1"></i>
+            <strong>Simulated Demo Mode Active:</strong> No <code>OPENWEATHER_API_KEY</code> is configured in your environment <code>.env</code> file (or external network is restricted). Displayed weather and 5-day forecast figures are seasonal climatology simulations for demonstration.
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Current Telemetry Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="kpi-card">
+                <div class="kpi-label">Temperature</div>
+                <div class="kpi-value text-info">{{ weather.temperature_c }} °C</div>
+                <small class="text-secondary">{{ weather.location_name }}</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="kpi-card">
+                <div class="kpi-label">Condition</div>
+                <div class="kpi-value fs-5 text-white">{{ weather.condition }}</div>
+                <small class="text-secondary">{{ weather.recorded_at }}</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="kpi-card">
+                <div class="kpi-label">Rainfall</div>
+                <div class="kpi-value text-primary">{{ weather.rainfall_mm }} mm</div>
+                <small class="text-secondary">Humidity: {{ weather.humidity_pct }}%</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="kpi-card">
+                <div class="kpi-label">Wind Speed</div>
+                <div class="kpi-value text-success">{{ weather.wind_speed_kmh }} km/h</div>
+                <small class="text-secondary">Source: {{ weather.source_mode }}</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5-Day Forecast & Chart -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-7">
+            <div class="glass-card p-4 h-100">
+                <h5 class="text-white fw-bold mb-3">5-Day Temperature &amp; Rainfall Outlook</h5>
+                <canvas id="weatherForecastChart" height="170"></canvas>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="glass-card p-4 h-100">
+                <h5 class="text-white fw-bold mb-3">Daily Forecast Breakdown</h5>
+                <div class="table-responsive">
+                    <table class="table table-sm table-climato mb-0">
+                        <thead><tr><th>Date</th><th>Condition</th><th>Temp</th><th>Rain</th></tr></thead>
+                        <tbody>
+                        {% for day in weather.forecast %}
+                            <tr>
+                                <td>{{ day.date }}</td>
+                                <td>{{ day.condition }}</td>
+                                <td class="text-info">{{ day.temp_c }} °C</td>
+                                <td class="text-primary">{{ day.rainfall_mm }} mm</td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Weather Queries in DB -->
+    <div class="glass-card p-4">
+        <h6 class="text-white fw-bold mb-3"><i class="bi bi-clock-history text-info me-2"></i>Recent Logged Weather Records (SQLite)</h6>
+        <div class="table-responsive">
+            <table class="table table-sm table-climato mb-0">
+                <thead><tr><th>Location</th><th>Temp (°C)</th><th>Rainfall (mm)</th><th>Humidity</th><th>Wind (km/h)</th><th>Mode</th><th>Recorded</th></tr></thead>
+                <tbody>
+                {% for r in history %}
+                    <tr>
+                        <td class="text-light fw-semibold">{{ r.location_name }}</td>
+                        <td>{{ r.temperature_c }}</td>
+                        <td>{{ r.rainfall_mm }}</td>
+                        <td>{{ r.humidity_pct }}%</td>
+                        <td>{{ r.wind_speed_kmh }}</td>
+                        <td><span class="badge bg-secondary bg-opacity-25 text-info">{{ r.source_mode }}</span></td>
+                        <td class="text-secondary">{{ r.recorded_at }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+const fc = {{ weather.forecast|tojson }};
+new Chart(document.getElementById('weatherForecastChart'), {
+    type: 'bar',
+    data: {
+        labels: fc.map(d => d.date),
+        datasets: [
+            {
+                type: 'line',
+                label: 'Temperature (°C)',
+                data: fc.map(d => d.temp_c),
+                borderColor: '#22d3ee',
+                backgroundColor: 'rgba(34,211,238,0.2)',
+                tension: 0.35,
+                yAxisID: 'y'
+            },
+            {
+                type: 'bar',
+                label: 'Rainfall (mm)',
+                data: fc.map(d => d.rainfall_mm),
+                backgroundColor: 'rgba(59,130,246,0.65)',
+                borderRadius: 6,
+                yAxisID: 'y1'
+            }
+        ]
+    },
+    options: {
+        scales: {
+            y: { position: 'left', ticks: { color: '#22d3ee' }, grid: { color: 'rgba(148,163,184,0.1)' } },
+            y1: { position: 'right', grid: { display: false }, ticks: { color: '#60a5fa' } },
+            x: { ticks: { color: '#cbd5e1' }, grid: { display: false } }
+        },
+        plugins: { legend: { labels: { color: '#e2e8f0' } } }
+    }
+});
+</script>
+{% endblock %}

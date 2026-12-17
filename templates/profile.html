@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}User Profile — CLIMATO.AI{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="glass-card p-4 h-100">
+                <h4 class="text-white fw-bold mb-3"><i class="bi bi-person-circle text-info me-2"></i>Account Profile</h4>
+                <form method="POST" action="{{ url_for('profile_page') }}">
+                    <div class="mb-3">
+                        <label class="form-label text-secondary small">Username</label>
+                        <input type="text" class="form-control" value="{{ user_row.username }}" disabled>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-secondary small">Email Address</label>
+                        <input type="email" class="form-control" value="{{ user_row.email }}" disabled>
+                    </div>
+                    <div class="mb-3">
+                        <label for="full_name" class="form-label text-light small fw-semibold">Full Name</label>
+                        <input type="text" class="form-control" id="full_name" name="full_name" value="{{ user_row.full_name }}">
+                    </div>
+                    <div class="mb-4">
+                        <label for="location_pref" class="form-label text-light small fw-semibold">Preferred Monitoring Location</label>
+                        <select class="form-select" id="location_pref" name="location_pref">
+                            {% for loc in locations %}
+                            <option value="{{ loc.name }}" {% if loc.name == user_row.location_pref %}selected{% endif %}>{{ loc.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-climato w-100">Update Profile</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="glass-card p-4 h-100">
+                <h4 class="text-white fw-bold mb-3"><i class="bi bi-activity text-info me-2"></i>Recent User Activity</h4>
+                <div class="table-responsive">
+                    <table class="table table-sm table-climato mb-0">
+                        <thead><tr><th>Action</th><th>Details</th><th>Timestamp</th></tr></thead>
+                        <tbody>
+                        {% for act in activities %}
+                            <tr>
+                                <td class="text-info fw-semibold">{{ act.action }}</td>
+                                <td class="text-light small">{{ act.details }}</td>
+                                <td class="text-secondary small">{{ act.created_at }}</td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="3" class="text-secondary">No activity recorded yet.</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

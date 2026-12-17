@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Performance Analytics — CLIMATO.AI{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <div class="glass-card p-4 mb-4">
+        <h3 class="text-white fw-bold mb-1"><i class="bi bi-bar-chart-line text-info me-2"></i>ML Performance Analytics &amp; Prediction Telemetry</h3>
+        <p class="text-secondary small mb-0">Live evaluation metrics from SQLite <code>trained_models</code> and historical risk distributions across user predictions.</p>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <div class="glass-card p-4 h-100">
+                <h5 class="text-white fw-bold mb-3">Model Accuracy &amp; F1 Comparison</h5>
+                <canvas id="modelCompareChart" height="190"></canvas>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="glass-card p-4 h-100">
+                <h5 class="text-white fw-bold mb-3">Prediction Risk-Level Distribution</h5>
+                <canvas id="riskDistChart" height="190"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <div class="glass-card p-4 h-100">
+                <h5 class="text-white fw-bold mb-3">Flood Prediction Probability Distribution</h5>
+                <canvas id="floodDistChart" height="180"></canvas>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="glass-card p-4 h-100">
+                <h5 class="text-white fw-bold mb-3">Landslide Prediction Probability Distribution</h5>
+                <canvas id="landslideDistChart" height="180"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-card p-4">
+        <h5 class="text-white fw-bold mb-3">Recent Prediction Evaluation Records</h5>
+        <div class="table-responsive">
+            <table class="table table-sm table-climato mb-0">
+                <thead>
+                    <tr>
+                        <th>Domain</th>
+                        <th>Location</th>
+                        <th>Probability</th>
+                        <th>Risk Category</th>
+                        <th>Model Source</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for p in predictions %}
+                    <tr>
+                        <td><span class="badge {% if p.domain=='flood' %}bg-info text-dark{% else %}bg-warning text-dark{% endif %}">{{ p.domain|title }}</span></td>
+                        <td class="text-light">{{ p.location_name }}</td>
+                        <td class="fw-bold">{{ p.probability }}%</td>
+                        <td><span class="badge badge-risk-{{ p.risk_category|lower }}">{{ p.risk_category }}</span></td>
+                        <td class="small text-secondary">{{ p.model_source }}</td>
+                        <td class="small text-secondary">{{ p.created_at }}</td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="6" class="text-secondary">Run predictions on the Flood or Landslide pages to populate live analytics records.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+const analytics = {{ analytics_json|safe }};
+
+new Chart(document.getElementById('modelCompareChart'), {
+    type: 'bar',
+    data: {
+        labels: analytics.model_labels,
+        datasets: [
+            { label: 'Accuracy (%)', data: analytics.model_acc, backgroundColor: '#22d3ee', borderRadius: 6 },
+            { label: 'Precision (%)', data: analytics.model_prec, backgroundColor: '#3b82f6', borderRadius: 6 },
+            { label: 'Recall (%)', data: analytics.model_rec, backgroundColor: '#10b981', borderRadius: 6 },
+            { label: 'F1 Score (%)', data: analytics.model_f1, backgroundColor: '#f59e0b', borderRadius: 6 }
+        ]
+    },
+    options: {
+        scales: {
+            y: { min: 0, max: 100, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.12)' } },
+            x: { ticks: { color: '#cbd5e1' }, grid: { display: false } }
+        },
+        plugins: { legend: { labels: { color: '#e2e8f0' } } }
+    }
+});
+
+new Chart(document.getElementById('riskDistChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Safe / Low', 'Moderate', 'High', 'Critical'],
+        datasets: [{
+            data: analytics.risk_counts,
+            backgroundColor: ['#10b981', '#eab308', '#f97316', '#ef4444'],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        plugins: { legend: { labels: { color: '#e2e8f0' } } }
+    }
+});
+
+new Chart(document.getElementById('floodDistChart'), {
+    type: 'bar',
+    data: {
+        labels: ['0-25% (Safe)', '25-50% (Low/Mod)', '50-75% (Mod/High)', '75-100% (Critical)'],
+        datasets: [{ label: 'Flood Runs', data: analytics.flood_bins, backgroundColor: '#0ea5e9', borderRadius: 6 }]
+    },
+    options: {
+        scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 1, color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.12)' } },
+            x: { ticks: { color: '#cbd5e1' }, grid: { display: false } }
+        },
+        plugins: { legend: { labels: { color: '#e2e8f0' } } }
+    }
+});
+
+new Chart(document.getElementById('landslideDistChart'), {
+    type: 'bar',
+    data: {
+        labels: ['0-25% (Safe)', '25-50% (Low/Mod)', '50-75% (Mod/High)', '75-100% (Critical)'],
+        datasets: [{ label: 'Landslide Runs', data: analytics.landslide_bins, backgroundColor: '#f59e0b', borderRadius: 6 }]
+    },
+    options: {
+        scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 1, color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.12)' } },
+            x: { ticks: { color: '#cbd5e1' }, grid: { display: false } }
+        },
+        plugins: { legend: { labels: { color: '#e2e8f0' } } }
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,24 @@
+# Environment & Secrets
+.env
+*.env.local
+
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Runtime Databases & User Uploads
+database/*.db
+database/*.sqlite*
+uploads/*
+!uploads/.gitkeep
+trained_models/*.joblib
+!trained_models/.gitkeep
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

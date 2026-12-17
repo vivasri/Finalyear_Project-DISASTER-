@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block title %}Flood Prediction — CLIMATO.AI{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <div class="row g-4">
+        <!-- Input Panel -->
+        <div class="col-lg-5">
+            <div class="glass-card p-4 h-100">
+                <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 px-2 py-1 mb-2">
+                    <i class="bi bi-water me-1"></i>HYDROLOGICAL SIMULATOR
+                </span>
+                <h3 class="text-white fw-bold mb-1">Flood Risk Prediction</h3>
+                <p class="text-secondary small mb-4">Enter meteorological and basin conditions to compute flood probability via the active CLIMATO.AI engine.</p>
+
+                <form method="POST" action="{{ url_for('flood_prediction_page') }}">
+                    <div class="mb-3">
+                        <label for="location" class="form-label text-light small fw-semibold">Monitoring Location</label>
+                        <select class="form-select" id="location" name="location" required>
+                            {% for loc in locations %}
+                                <option value="{{ loc.name }}" {% if loc.name == form_vals.location %}selected{% endif %}>{{ loc.name }} ({{ loc.zone }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label for="rainfall_mm" class="form-label text-light small fw-semibold">Rainfall Intensity (mm)</label>
+                            <input type="number" step="0.1" min="0" max="1000" class="form-control" id="rainfall_mm" name="rainfall_mm" value="{{ form_vals.rainfall_mm }}" required>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="temperature_c" class="form-label text-light small fw-semibold">Temperature (°C)</label>
+                            <input type="number" step="0.1" min="-10" max="55" class="form-control" id="temperature_c" name="temperature_c" value="{{ form_vals.temperature_c }}" required>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="humidity_pct" class="form-label text-light small fw-semibold">Humidity (%)</label>
+                            <input type="number" step="0.1" min="0" max="100" class="form-control" id="humidity_pct" name="humidity_pct" value="{{ form_vals.humidity_pct }}" required>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="water_level_m" class="form-label text-light small fw-semibold">River Water Level (m)</label>
+                            <input type="number" step="0.1" min="0" max="25" class="form-control" id="water_level_m" name="water_level_m" value="{{ form_vals.water_level_m }}" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="soil_moisture" class="form-label text-light small fw-semibold">Soil Moisture Saturation (0.0 – 1.0)</label>
+                            <input type="number" step="0.01" min="0" max="1" class="form-control" id="soil_moisture" name="soil_moisture" value="{{ form_vals.soil_moisture }}" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-climato w-100 py-2 mt-4">
+                        <i class="bi bi-cpu me-2"></i>Predict Flood Risk
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Output & Visual Gauge Panel -->
+        <div class="col-lg-7">
+            <div class="glass-card p-4 h-100">
+                {% if result %}
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <h4 class="text-white fw-bold mb-0">{{ result.location_name }} — Flood Assessment</h4>
+                            <small class="text-secondary">{{ result.model_source }}</small>
+                        </div>
+                        <span class="badge badge-risk-{{ result.risk_category|lower }} fs-6 px-3 py-2">
+                            {{ result.risk_category|upper }} RISK ({{ result.probability }}%)
+                        </span>
+                    </div>
+
+                    {% if result.is_demo %}
+                    <div class="alert alert-warning bg-warning bg-opacity-10 border-warning border-opacity-50 text-warning small py-2 mb-3">
+                        <i class="bi bi-info-circle me-1"></i>
+                        <strong>Demo Estimator Notice:</strong> Showing fallback heuristic output because no Flood Random Forest model has been trained yet in Admin Studio.
+                    </div>
+                    {% endif %}
+
+                    <div class="row g-4 align-items-center mb-4">
+                        <div class="col-md-5 text-center">
+                            <canvas id="floodGaugeChart" height="190"></canvas>
+                            <div class="fw-bold text-info mt-1 fs-4">{{ result.probability }}%</div>
+                            <small class="text-secondary">Flood Probability</small>
+                        </div>
+                        <div class="col-md-7">
+                            <canvas id="floodFeaturesChart" height="190"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded-3 bg-black bg-opacity-25 border border-secondary border-opacity-25 mb-3">
+                        <h6 class="text-info fw-bold mb-1"><i class="bi bi-journal-text me-1"></i>Prediction Explanation</h6>
+                        <p class="text-light small mb-0">{{ result.explanation }}</p>
+                    </div>
+
+                    <h6 class="text-white fw-bold mb-2"><i class="bi bi-shield-check text-success me-1"></i>Recommended Safety Actions</h6>
+                    <ul class="list-group list-group-flush">
+                        {% for rec in result.recommendations %}
+                        <li class="list-group-item bg-transparent text-secondary border-secondary border-opacity-25 small px-0">
+                            <i class="bi bi-check2-circle text-info me-2"></i>{{ rec }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <div class="text-center py-5 my-5">
+                        <i class="bi bi-water text-info display-3 mb-3 d-block"></i>
+                        <h4 class="text-white fw-bold">Ready for Flood Simulation</h4>
+                        <p class="text-secondary small">Adjust meteorological parameters on the left and click <strong>Predict Flood Risk</strong> to generate probability gauges, explanations, and safety actions.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if result %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+const prob = {{ result.probability }};
+const gaugeColor = prob >= 82 ? '#ef4444' : prob >= 60 ? '#f97316' : prob >= 35 ? '#eab308' : '#10b981';
+
+new Chart(document.getElementById('floodGaugeChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Flood Risk', 'Safety Margin'],
+        datasets: [{
+            data: [prob, Math.max(0, 100 - prob)],
+            backgroundColor: [gaugeColor, 'rgba(148, 163, 184, 0.15)'],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        rotation: -90,
+        circumference: 180,
+        cutout: '72%',
+        plugins: { legend: { display: false } }
+    }
+});
+
+new Chart(document.getElementById('floodFeaturesChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Rainfall (mm)', 'Temp (°C)', 'Humidity (%)', 'Water Lvl (m x10)', 'Soil Moist (%)'],
+        datasets: [{
+            label: 'Input Magnitude',
+            data: [
+                {{ result.inputs.rainfall_mm }},
+                {{ result.inputs.temperature_c }},
+                {{ result.inputs.humidity_percent }},
+                {{ result.inputs.water_level_m * 10 }},
+                {{ result.inputs.soil_moisture * 100 }}
+            ],
+            backgroundColor: ['#22d3ee', '#3b82f6', '#0ea5e9', '#f97316', '#10b981'],
+            borderRadius: 6
+        }]
+    },
+    options: {
+        plugins: { legend: { display: false } },
+        scales: {
+            y: { grid: { color: 'rgba(148,163,184,0.12)' }, ticks: { color: '#94a3b8' } },
+            x: { grid: { display: false }, ticks: { color: '#cbd5e1', font: { size: 11 } } }
+        }
+    }
+});
+</script>
+{% endif %}
+{% endblock %}

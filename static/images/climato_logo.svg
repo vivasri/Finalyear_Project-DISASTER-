@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="climatoShield" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="climatoGlow" x1="16" y1="16" x2="50" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <!-- Hexagonal atmospheric shield -->
+  <path d="M32 4L55 15V33C55 46.5 45 55.5 32 60C19 55.5 9 46.5 9 33V15L32 4Z"
+        fill="url(#climatoShield)" stroke="#38BDF8" stroke-width="2.2"/>
+  <!-- Mountain / Landslide ridge silhouette -->
+  <path d="M16 41L26 26L33 35L39 29L48 41H16Z"
+        fill="#0F172A" fill-opacity="0.72" stroke="#67E8F9" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- Hydrological wave -->
+  <path d="M15 45C19 42 23 48 27 45C31 42 35 48 39 45C43 42 46 46 49 44"
+        stroke="url(#climatoGlow)" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- AI telemetry pulse node -->
+  <circle cx="32" cy="18" r="3.4" fill="#22D3EE"/>
+  <circle cx="32" cy="18" r="6.5" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1.4"/>
+</svg>
